@@ -1,0 +1,32 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EricLib", "EricLib.vcxproj", "{AFBAD51F-F357-4855-87A5-DB2FC49F3D9C}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EricMake", "..\EricMake\EricMake.vcxproj", "{C039D588-F884-4FDD-8DF6-E11A2EEE1113}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EricInstall", "..\EricInstall\EricInstall.vcxproj", "{066A1923-6972-4CF6-AA5E-3495F6C1FB5C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AFBAD51F-F357-4855-87A5-DB2FC49F3D9C}.Debug|Win32.ActiveCfg = Debug|Win32
+		{AFBAD51F-F357-4855-87A5-DB2FC49F3D9C}.Debug|Win32.Build.0 = Debug|Win32
+		{AFBAD51F-F357-4855-87A5-DB2FC49F3D9C}.Release|Win32.ActiveCfg = Release|Win32
+		{AFBAD51F-F357-4855-87A5-DB2FC49F3D9C}.Release|Win32.Build.0 = Release|Win32
+		{C039D588-F884-4FDD-8DF6-E11A2EEE1113}.Debug|Win32.ActiveCfg = Debug|Win32
+		{C039D588-F884-4FDD-8DF6-E11A2EEE1113}.Debug|Win32.Build.0 = Debug|Win32
+		{C039D588-F884-4FDD-8DF6-E11A2EEE1113}.Release|Win32.ActiveCfg = Release|Win32
+		{C039D588-F884-4FDD-8DF6-E11A2EEE1113}.Release|Win32.Build.0 = Release|Win32
+		{066A1923-6972-4CF6-AA5E-3495F6C1FB5C}.Debug|Win32.ActiveCfg = Debug|Win32
+		{066A1923-6972-4CF6-AA5E-3495F6C1FB5C}.Debug|Win32.Build.0 = Debug|Win32
+		{066A1923-6972-4CF6-AA5E-3495F6C1FB5C}.Release|Win32.ActiveCfg = Release|Win32
+		{066A1923-6972-4CF6-AA5E-3495F6C1FB5C}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

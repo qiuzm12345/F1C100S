@@ -1,0 +1,939 @@
+/*
+ *  SSL client demonstration program
+ *
+ *  Copyright (C) 2006-2015, ARM Limited, All Rights Reserved
+ *  SPDX-License-Identifier: GPL-2.0
+ *
+ *  This program is free software; you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation; either version 2 of the License, or
+ *  (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License along
+ *  with this program; if not, write to the Free Software Foundation, Inc.,
+ *  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+ *
+ *  This file is part of mbed TLS (https://tls.mbed.org)
+ */
+
+#if !defined(MBEDTLS_CONFIG_FILE)
+#include "mbedtls/config.h"
+#else
+#include MBEDTLS_CONFIG_FILE
+#endif
+
+#if defined(MBEDTLS_PLATFORM_C)
+#include "mbedtls/platform.h"
+#else
+#include <stdio.h>
+#define mbedtls_fprintf    fprintf
+#define mbedtls_printf     printf
+#endif
+
+#if !defined(MBEDTLS_BIGNUM_C) || !defined(MBEDTLS_ENTROPY_C) ||  \
+    !defined(MBEDTLS_SSL_TLS_C) || !defined(MBEDTLS_SSL_CLI_C) || \
+    !defined(MBEDTLS_NET_C) || !defined(MBEDTLS_RSA_C) ||         \
+    !defined(MBEDTLS_CERTS_C) || !defined(MBEDTLS_PEM_PARSE_C) || \
+    !defined(MBEDTLS_CTR_DRBG_C) || !defined(MBEDTLS_X509_CRT_PARSE_C)
+void ssl_client1_main( void *arg )
+{
+    mbedtls_printf("MBEDTLS_BIGNUM_C and/or MBEDTLS_ENTROPY_C and/or "
+           "MBEDTLS_SSL_TLS_C and/or MBEDTLS_SSL_CLI_C and/or "
+           "MBEDTLS_NET_C and/or MBEDTLS_RSA_C and/or "
+           "MBEDTLS_CTR_DRBG_C and/or MBEDTLS_X509_CRT_PARSE_C "
+           "not defined.\n");
+    return( 0 );
+}
+#else
+
+#include "mbedtls/net.h"
+#include "mbedtls/debug.h"
+#include "mbedtls/ssl.h"
+#include "mbedtls/entropy.h"
+#include "mbedtls/ctr_drbg.h"
+#include "mbedtls/error.h"
+#include "mbedtls/certs.h"
+
+#include "lwip/sys.h"
+#include "lwip/sockets.h"
+#include "lwip/inet.h"
+
+//#include <string.h>
+
+#define SERVER_PORT "443"
+//#define SERVER_NAME "localhost"
+//#define SERVER_NAME "199.27.74.133"
+#define SERVER_NAME "61.151.186.115"
+
+
+#define HEX_BUFFER    1024
+#define BUFSIZE 2048*40
+#define GET_REQUEST "GET / HTTP/1.0\r\n\r\n"
+#define BEETLES_APP_ROOT   "d:\\"
+#define DEBUG_LEVEL 1
+static sys_thread_t ssl_client1_thread_id;
+
+//static void my_debug( void *ctx, int level,
+//                      const char *file, int line,
+//                      const char *str )
+//{
+//    ((void) level);
+//    mbedtls_printf( " my_debug\n" );
+
+    //mbedtls_fprintf( (FILE *) ctx, "%s:%04d: %s", file, line, str );
+  //  fflush(  (FILE *) ctx  );
+//}
+/*
+static unsigned long get_file_size(const char *path)    
+{    
+    unsigned long filesize = -1;        
+    struct __ES_FSSTAT statbuff;    
+    if(eLIBs_statfs(path, &statbuff) < 0){    
+	return filesize;    
+    }else{    
+	filesize = ( unsigned long)statbuff.f_bsize *  (unsigned long)statbuff.f_blocks;    
+    }    
+    return filesize;    
+}
+*/
+
+
+int  melis_ssl_socket(char *ip,mbedtls_ssl_context* ssl,mbedtls_entropy_context* entropy,mbedtls_ctr_drbg_context *ctr_drbg,
+        mbedtls_net_context *server_fd,mbedtls_ssl_config *conf,mbedtls_x509_crt *cacert)
+{
+        int ret;
+        uint32_t flags;
+       
+       // unsigned char *writebuf;
+        //unsigned char *readbuf;
+        const char *pers = "ssl_client1";
+
+
+        struct sockaddr_in addr;
+          //  char* strRequest;
+
+    
+#if defined(MBEDTLS_DEBUG_C)
+        mbedtls_debug_set_threshold( DEBUG_LEVEL );
+#endif
+    
+        /*
+         * 0. Initialize the RNG and the session data
+         */
+        mbedtls_net_init( server_fd );
+        mbedtls_ssl_init( ssl );
+        mbedtls_ssl_config_init( conf );
+        mbedtls_x509_crt_init( cacert );
+        mbedtls_ctr_drbg_init( ctr_drbg );
+    
+        mbedtls_printf( "\n  . Seeding the random number generator..." );
+        //fflush( stdout );
+        //writebuf=(unsigned char *)malloc(1024);
+        //readbuf=(unsigned char *)malloc(1024*4);
+    
+        mbedtls_entropy_init( entropy );
+        if( ( ret = mbedtls_ctr_drbg_seed( ctr_drbg, mbedtls_entropy_func, entropy,
+                                   (const unsigned char *) pers,
+                                   strlen( pers ) ) ) != 0 )
+        {
+            mbedtls_printf( " failed\n  ! mbedtls_ctr_drbg_seed returned %d\n", ret );
+            goto exit;
+        }
+    
+        mbedtls_printf( " ok\n" );
+    
+        /*
+         * 0. Initialize certificates
+         */
+        mbedtls_printf( "  . Loading the CA root certificate ..." );
+       // fflush( stdout );
+    
+        ret = mbedtls_x509_crt_parse( cacert, (const unsigned char *) mbedtls_test_cas_pem,
+                              mbedtls_test_cas_pem_len );
+        if( ret < 0 )
+        {
+            mbedtls_printf( " failed\n  !  mbedtls_x509_crt_parse returned -0x%x\n\n", -ret );
+            goto exit;
+        }
+    
+        mbedtls_printf( " ok (%d skipped)\n", ret );
+    
+        /*
+         * 1. Start the connection
+         */
+        mbedtls_printf( "  . Connecting to tcp/%s/%s...", SERVER_NAME, SERVER_PORT );
+        //fflush( stdout );
+    
+#if 0
+        if( ( ret = mbedtls_net_connect( &server_fd, SERVER_NAME,
+                                             SERVER_PORT, MBEDTLS_NET_PROTO_TCP ) ) != 0 )
+        {
+            mbedtls_printf( " failed\n  ! mbedtls_net_connect returned %d\n\n", ret );
+            goto exit;
+        }
+#else
+     memset( &addr, 0, sizeof( addr ) );
+     addr.sin_family = AF_INET;
+    
+     ret = 1; /* for endianness detection */
+    // addr.sin_port = *((char *) &ret) == ret ? PORT_LE : PORT_BE;
+     //addr.sin_addr.s_addr = *((char *) &ret) == ret ? REMOTE_ADDR_LE : REMOTE_ADDR_BE;
+    addr.sin_port = htons(443);
+     addr.sin_len = sizeof(struct sockaddr_in);
+     addr.sin_addr.s_addr = inet_addr("61.151.186.115");//112.80.248.74  199.27.74.133  172.20.10.216
+     ret = 0;
+    
+     if( ( server_fd->fd = socket( AF_INET, SOCK_STREAM, 0 ) ) < 0 )
+     {
+     
+     eLIBs_printf("ssl_log:  socket_failed ");
+         ret = 5;
+         goto exit;
+     }
+    
+     if( connect( server_fd->fd,
+                 (const struct sockaddr *) &addr, sizeof( addr ) ) < 0 )
+     {
+         ret = 6;
+         
+         eLIBs_printf("ssl_log:  connect_failed ");
+         goto exit;
+     }
+    
+#endif
+        mbedtls_printf( " ok\n" );
+    
+        /*
+         * 2. Setup stuff
+         */
+        mbedtls_printf( "  . Setting up the SSL/TLS structure..." );
+       // fflush( stdout );
+    
+        if( ( ret = mbedtls_ssl_config_defaults( conf,
+                        MBEDTLS_SSL_IS_CLIENT,
+                        MBEDTLS_SSL_TRANSPORT_STREAM,
+                        MBEDTLS_SSL_PRESET_DEFAULT ) ) != 0 )
+        {
+            mbedtls_printf( " failed\n  ! mbedtls_ssl_config_defaults returned %d\n\n", ret );
+            goto exit;
+        }
+    
+        mbedtls_printf( " ok\n" );
+    
+        /* OPTIONAL is not optimal for security,
+         * but makes interop easier in this simplified example */
+        mbedtls_ssl_conf_authmode( conf, MBEDTLS_SSL_VERIFY_OPTIONAL );
+        mbedtls_ssl_conf_ca_chain( conf, cacert, NULL );
+        mbedtls_ssl_conf_rng( conf, mbedtls_ctr_drbg_random, ctr_drbg );
+    //'    mbedtls_ssl_conf_dbg( &conf, my_debug, stdout );
+    
+        if( ( ret = mbedtls_ssl_setup( ssl, conf ) ) != 0 )
+        {
+            mbedtls_printf( " failed\n  ! mbedtls_ssl_setup returned %d\n\n", ret );
+            goto exit;
+        }
+    
+        if( ( ret = mbedtls_ssl_set_hostname( ssl, "mbed TLS Server 1" ) ) != 0 )
+        {
+            mbedtls_printf( " failed\n  ! mbedtls_ssl_set_hostname returned %d\n\n", ret );
+            goto exit;
+        }
+    
+        mbedtls_ssl_set_bio(ssl, server_fd, mbedtls_net_send, mbedtls_net_recv, NULL );
+    
+        /*
+         * 4. Handshake
+         */
+        mbedtls_printf( "  . Performing the SSL/TLS handshake..." );
+      //  fflush( stdout );
+    
+        while( ( ret = mbedtls_ssl_handshake( ssl ) ) != 0 )
+        {
+            if( ret != MBEDTLS_ERR_SSL_WANT_READ && ret != MBEDTLS_ERR_SSL_WANT_WRITE )
+            {
+                mbedtls_printf( " failed\n  ! mbedtls_ssl_handshake returned -0x%x\n\n", -ret );
+                goto exit;
+            }
+        }
+    
+        mbedtls_printf( " ok\n" );
+    
+        /*
+         * 5. Verify the server certificate
+         */
+        mbedtls_printf( "  . Verifying peer X.509 certificate..." );
+    
+        /* In real life, we probably want to bail out when ret != 0 */
+        if( ( flags = mbedtls_ssl_get_verify_result( ssl ) ) != 0 )
+        {
+            char vrfy_buf[512];
+    
+            mbedtls_printf( " failed\n" );
+    
+            mbedtls_x509_crt_verify_info( vrfy_buf, sizeof( vrfy_buf ), "  ! ", flags );
+    
+            mbedtls_printf( "%s\n", vrfy_buf );
+        }
+        else
+            mbedtls_printf( " ok\n" );
+     
+        return 1;
+
+exit:
+    
+    mbedtls_net_free( server_fd );
+    mbedtls_x509_crt_free( cacert );
+    mbedtls_ssl_free( ssl );
+    mbedtls_ssl_config_free( conf );
+    mbedtls_ctr_drbg_free( ctr_drbg );
+    mbedtls_entropy_free( entropy );
+        return 0;
+}
+void meilis_ssl_writeweixin(mbedtls_ssl_context *ssl)
+{
+          FILE *fp = NULL;
+          int ret,len;
+          unsigned char hex_buf[HEX_BUFFER];
+          int read_count = 0;
+          int tolsend=0,contlen;
+          int i;
+          
+          unsigned char buf[16384+1];
+                  
+          char end[]="\r\n------WebKitFormBoundaryjBFFZWFHKfKMiogl--\r\n";
+          
+          char Reqhead[]="POST /cgi-bin/media/upload?access_token=CFeNv23jHAWwnjfTx35vFgpfsa4kJ_nXdyZ0LiYgr-K2AHb00FinXBuBY_vCroe4YjWnv-Vu0lcte4M9zqLZAmcM_lOc_DqAWlXKm2NX3t4QNBcAJAKHV&type=voice HTTP/1.1\r\n"\
+          "Host: 61.151.186.115\r\n"\
+          "Connection: keep-alive\r\n"\
+          "Content-Length: 2114\r\n"\
+          "Cache-Control: max-age=0\r\n"\
+          "Accept:text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8\r\n"\
+          "Origin: http://112.124.15.177\r\n"\
+          "Upgrade-Insecure-Requests: 1\r\n"\
+          "User-Agent: Mozilla/5.0 (Windows NT 5.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/46.0.2490.86 Safari/537.36\r\n"\
+          "Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryjBFFZWFHKfKMiogl\r\n"\
+          "Referer: http://112.124.15.177/web_page/web_test/test_post_media.html\r\n"\
+          "Accept-Encoding: gzip, deflate\r\n"\
+          "Accept-Language: zh-CN,zh;q=0.8\r\n\r\n";
+          
+          char Reqpayload_part1[]="------WebKitFormBoundaryjBFFZWFHKfKMiogl\r\n"\
+          "Content-Disposition: form-data; name=\"media\"; filename=\"6890.amr\"\r\n"\
+          "Content-Type: application/octet-stream\r\n\r\n";
+          
+
+          
+        /*
+         * 3. Write the GET request
+         */
+        mbedtls_printf( "  > Write to server:" );
+        //fflush( stdout );
+    
+        len = sprintf( (char *) buf, GET_REQUEST );
+        
+                    /* Send the request */
+            //    strRequest  =(char *)malloc(BUFSIZE);
+    
+    //read postdata from file
+                fp = fopen(BEETLES_APP_ROOT"res\\sounds\\6890.amr", "rb");
+             if(fp == NULL)
+                {
+            mbedtls_printf("open 2 error. please check the path of file,and make sure you have permission to read it.\n");
+                   // goto exit;
+                } 
+        //  memset(strRequest, 0, BUFSIZE); 
+            //sprintf(name,"%s", strrchr(argv[1], '/') + 1);
+            //sprintf(strRequest,Reqpayload_part1,name);
+        
+        //  contlen = (int)get_file_size(argv[1])+strlen(strRequest)+strlen(end);
+        //  printf("content lenth %d bytes !\n", contlen);
+    
+            /*ssl Establish a new client/server context.*/
+    //send Reqhead
+            //memset(strRequest, 0, BUFSIZE);   
+            //sprintf(strRequest,Reqhead,contlen);
+     
+            while( ( ret = mbedtls_ssl_write( ssl, (uint8_t *)Reqhead, strlen(Reqhead) ) ) <= 0 )
+            {
+            if( ret != MBEDTLS_ERR_SSL_WANT_READ && ret != MBEDTLS_ERR_SSL_WANT_WRITE )
+            {
+                mbedtls_printf( " failed\n  ! mbedtls_ssl_write returned %d\n\n", ret );
+               // goto exit;
+            }
+            }
+    
+            for( i = 0; i < strlen(Reqhead); i++)
+                    mbedtls_printf("%c", ((uint8_t *)Reqhead)[i]);
+            mbedtls_printf("Reqhead %d bytes send OK!\n", ret);
+    
+    //send Reqpayload   
+    //send Reqpayload_part1
+        //  memset(strRequest, 0, BUFSIZE); 
+            //sprintf(name,"%s", strrchr(argv[1], '/') + 1);
+            //sprintf(strRequest,Reqpayload_part1,name);
+    
+            contlen=0;
+            while( ( ret = mbedtls_ssl_write( ssl, (uint8_t *)Reqpayload_part1, strlen(Reqpayload_part1) ) ) <= 0 )
+            {
+                    if( ret != MBEDTLS_ERR_SSL_WANT_READ && ret != MBEDTLS_ERR_SSL_WANT_WRITE )
+                    {
+                        mbedtls_printf( " failed\n  ! mbedtls_ssl_write returned %d\n\n", ret );
+                     //   goto exit;
+                    }
+            }
+            for( i = 0; i < strlen(Reqpayload_part1); i++)
+                    mbedtls_printf("%c", ((uint8_t *)Reqpayload_part1)[i]);
+            mbedtls_printf("Reqpayload_part1 %d bytes send OK!\n", ret);
+            contlen+=ret;
+    
+    //send file_data
+            /*read file in hex and store as string */
+            read_count=0;
+            tolsend=0;
+            memset(hex_buf, 0, HEX_BUFFER); 
+            while((read_count = fread(hex_buf, sizeof(unsigned char), HEX_BUFFER, fp))>0)
+            {
+                mbedtls_printf("\nread_count  = %d\n", read_count); 
+                while( ( ret = mbedtls_ssl_write( ssl, (uint8_t *)hex_buf, read_count ) ) <= 0 )
+                {
+                if( ret != MBEDTLS_ERR_SSL_WANT_READ && ret != MBEDTLS_ERR_SSL_WANT_WRITE )
+                {
+                    mbedtls_printf( " failed\n  ! mbedtls_ssl_write returned %d\n\n", ret );
+                 //   goto exit;
+                }
+                    }
+                mbedtls_printf("\nssl_write  = %d\n", ret); 
+                tolsend+=ret;
+            for( i = 0; i < ret; i++)
+                    mbedtls_printf("%c", hex_buf[i]);
+            }
+            //printf("read %d .\n", read_count);
+            if(ferror(fp) != 0)
+            {
+            mbedtls_printf("\n ferror error=%d.\n",ferror(fp) );
+                   // goto exit;
+            }
+            if(feof(fp) == 1)
+            {
+            mbedtls_printf("\nfeof(fp) == 1.\n");    
+            //exit(1);
+            }
+            fclose(fp);
+            
+            contlen+=tolsend;
+            
+    //send end          
+            for( i = 0; i < strlen(end); i++)
+                    mbedtls_printf("%c", ((uint8_t *)end)[i]);
+            //tolsend=0;
+            //ret=0;
+            //while(strlen(end)>tolsend)
+            while( ( ret = mbedtls_ssl_write( ssl, (uint8_t *)end, strlen(end) ) ) <= 0 )
+            {
+            if( ret != MBEDTLS_ERR_SSL_WANT_READ && ret != MBEDTLS_ERR_SSL_WANT_WRITE )
+            {
+                mbedtls_printf( " failed\n  ! mbedtls_ssl_write returned %d\n\n", ret );
+             //   goto exit;
+            }
+            }
+            mbedtls_printf("\nend %d bytes send ok!\r\n",ret);
+            contlen+=ret;
+            mbedtls_printf("\ncontlen %d bytes send ok!\r\n",contlen);
+
+}
+
+ void melis_ssl_read(mbedtls_ssl_context *ssl)
+    {
+    int ret, len ,i;
+    
+    unsigned char buf[16384+1];
+        do
+        {
+            len = sizeof( buf ) - 1;
+            memset( buf, 0, sizeof( buf ) );
+            ret = mbedtls_ssl_read( ssl, buf, len );
+
+            if( ret == MBEDTLS_ERR_SSL_WANT_READ || ret == MBEDTLS_ERR_SSL_WANT_WRITE )
+                continue;
+
+            if( ret == MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY )
+                break;
+
+            if( ret < 0 )
+            {
+                mbedtls_printf( "failed\n  ! mbedtls_ssl_read returned %d\n\n", ret );
+                break;
+            }
+
+            if( ret == 0 )
+            {
+                mbedtls_printf( "\n\nEOF\n\n" );
+                break;
+            }
+
+            len = ret;
+           // mbedtls_printf( " %d bytes read\n\n%s", len, (char *) buf );
+           mbedtls_printf( " %d bytes read\n", len);
+           for(i=0;i<len;i++)
+            mbedtls_printf("%c", ((uint8_t *)buf)[i]);
+        }
+    while( 1 );
+
+    mbedtls_ssl_close_notify( ssl );
+    }
+
+//void melis_ssl_socket_free(mbedtls_ssl_context *ssl)
+//{
+
+//}
+
+void ssl_client1_main( void *arg )
+{
+    int ret;
+   mbedtls_ssl_context ssl;
+   mbedtls_entropy_context entropy;
+   mbedtls_ctr_drbg_context ctr_drbg;
+   mbedtls_net_context server_fd;
+   
+   mbedtls_ssl_config conf;
+   mbedtls_x509_crt cacert;
+   ret= melis_ssl_socket(NULL,&ssl,&entropy, &ctr_drbg,&server_fd, &conf, &cacert);
+
+   eLIBs_printf("ret =%d\n",ret);
+   
+   meilis_ssl_writeweixin(&ssl);
+   melis_ssl_read(&ssl);
+
+
+    mbedtls_net_free( &server_fd );
+    mbedtls_x509_crt_free( &cacert );
+    mbedtls_ssl_free( &ssl );
+    mbedtls_ssl_config_free( &conf );
+    mbedtls_ctr_drbg_free( &ctr_drbg );
+    mbedtls_entropy_free( &entropy );
+
+}
+void ssl_client1_main1( void *arg )
+{
+    int ret, len;
+    mbedtls_net_context server_fd;
+    uint32_t flags;
+    
+    FILE *fp = NULL;
+   // unsigned char *writebuf;
+    //unsigned char *readbuf;
+   unsigned char buf[16384+1];
+    const char *pers = "ssl_client1";
+    int i;
+    mbedtls_entropy_context entropy;
+    mbedtls_ctr_drbg_context ctr_drbg;
+    mbedtls_ssl_context ssl;
+    mbedtls_ssl_config conf;
+    mbedtls_x509_crt cacert;
+    struct sockaddr_in addr;
+      //  char* strRequest;
+	unsigned char hex_buf[HEX_BUFFER];
+	int read_count = 0;
+	char name[64];
+	int tolsend=0,contlen;
+
+	char end[]="\r\n------WebKitFormBoundaryjBFFZWFHKfKMiogl--\r\n";
+
+	char Reqhead[]="POST /cgi-bin/media/upload?access_token=CFeNv23jHAWwnjfTx35vFgpfsa4kJ_nXdyZ0LiYgr-K2AHb00FinXBuBY_vCroe4YjWnv-Vu0lcte4M9zqLZAmcM_lOc_DqAWlXKm2NX3t4QNBcAJAKHV&type=voice HTTP/1.1\r\n"\
+	"Host: 61.151.186.115\r\n"\
+	"Connection: keep-alive\r\n"\
+	"Content-Length: 2114\r\n"\
+	"Cache-Control: max-age=0\r\n"\
+	"Accept:text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8\r\n"\
+	"Origin: http://112.124.15.177\r\n"\
+	"Upgrade-Insecure-Requests: 1\r\n"\
+	"User-Agent: Mozilla/5.0 (Windows NT 5.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/46.0.2490.86 Safari/537.36\r\n"\
+	"Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryjBFFZWFHKfKMiogl\r\n"\
+	"Referer: http://112.124.15.177/web_page/web_test/test_post_media.html\r\n"\
+	"Accept-Encoding: gzip, deflate\r\n"\
+	"Accept-Language: zh-CN,zh;q=0.8\r\n\r\n";
+
+	char Reqpayload_part1[]="------WebKitFormBoundaryjBFFZWFHKfKMiogl\r\n"\
+	"Content-Disposition: form-data; name=\"media\"; filename=\"6890.amr\"\r\n"\
+	"Content-Type: application/octet-stream\r\n\r\n";
+
+
+#if defined(MBEDTLS_DEBUG_C)
+    mbedtls_debug_set_threshold( DEBUG_LEVEL );
+#endif
+
+    /*
+     * 0. Initialize the RNG and the session data
+     */
+    mbedtls_net_init( &server_fd );
+    mbedtls_ssl_init( &ssl );
+    mbedtls_ssl_config_init( &conf );
+    mbedtls_x509_crt_init( &cacert );
+    mbedtls_ctr_drbg_init( &ctr_drbg );
+
+    mbedtls_printf( "\n  . Seeding the random number generator..." );
+    //fflush( stdout );
+    //writebuf=(unsigned char *)malloc(1024);
+    //readbuf=(unsigned char *)malloc(1024*4);
+
+    mbedtls_entropy_init( &entropy );
+    if( ( ret = mbedtls_ctr_drbg_seed( &ctr_drbg, mbedtls_entropy_func, &entropy,
+                               (const unsigned char *) pers,
+                               strlen( pers ) ) ) != 0 )
+    {
+        mbedtls_printf( " failed\n  ! mbedtls_ctr_drbg_seed returned %d\n", ret );
+        goto exit;
+    }
+
+    mbedtls_printf( " ok\n" );
+
+    /*
+     * 0. Initialize certificates
+     */
+    mbedtls_printf( "  . Loading the CA root certificate ..." );
+   // fflush( stdout );
+
+    ret = mbedtls_x509_crt_parse( &cacert, (const unsigned char *) mbedtls_test_cas_pem,
+                          mbedtls_test_cas_pem_len );
+    if( ret < 0 )
+    {
+        mbedtls_printf( " failed\n  !  mbedtls_x509_crt_parse returned -0x%x\n\n", -ret );
+        goto exit;
+    }
+
+    mbedtls_printf( " ok (%d skipped)\n", ret );
+
+    /*
+     * 1. Start the connection
+     */
+    mbedtls_printf( "  . Connecting to tcp/%s/%s...", SERVER_NAME, SERVER_PORT );
+    //fflush( stdout );
+
+#if 0
+    if( ( ret = mbedtls_net_connect( &server_fd, SERVER_NAME,
+                                         SERVER_PORT, MBEDTLS_NET_PROTO_TCP ) ) != 0 )
+    {
+        mbedtls_printf( " failed\n  ! mbedtls_net_connect returned %d\n\n", ret );
+        goto exit;
+    }
+#else
+ memset( &addr, 0, sizeof( addr ) );
+ addr.sin_family = AF_INET;
+
+ ret = 1; /* for endianness detection */
+// addr.sin_port = *((char *) &ret) == ret ? PORT_LE : PORT_BE;
+ //addr.sin_addr.s_addr = *((char *) &ret) == ret ? REMOTE_ADDR_LE : REMOTE_ADDR_BE;
+addr.sin_port = htons(443);
+ addr.sin_len = sizeof(struct sockaddr_in);
+ addr.sin_addr.s_addr = inet_addr("61.151.186.115");//112.80.248.74  199.27.74.133  172.20.10.216
+ ret = 0;
+
+ if( ( server_fd.fd = socket( AF_INET, SOCK_STREAM, 0 ) ) < 0 )
+ {
+ 
+ eLIBs_printf("ssl_log:  socket_failed ");
+     ret = 5;
+     goto exit;
+ }
+
+ if( connect( server_fd.fd,
+             (const struct sockaddr *) &addr, sizeof( addr ) ) < 0 )
+ {
+     ret = 6;
+     
+     eLIBs_printf("ssl_log:  connect_failed ");
+     goto exit;
+ }
+
+#endif
+    mbedtls_printf( " ok\n" );
+
+    /*
+     * 2. Setup stuff
+     */
+    mbedtls_printf( "  . Setting up the SSL/TLS structure..." );
+   // fflush( stdout );
+
+    if( ( ret = mbedtls_ssl_config_defaults( &conf,
+                    MBEDTLS_SSL_IS_CLIENT,
+                    MBEDTLS_SSL_TRANSPORT_STREAM,
+                    MBEDTLS_SSL_PRESET_DEFAULT ) ) != 0 )
+    {
+        mbedtls_printf( " failed\n  ! mbedtls_ssl_config_defaults returned %d\n\n", ret );
+        goto exit;
+    }
+
+    mbedtls_printf( " ok\n" );
+
+    /* OPTIONAL is not optimal for security,
+     * but makes interop easier in this simplified example */
+    mbedtls_ssl_conf_authmode( &conf, MBEDTLS_SSL_VERIFY_OPTIONAL );
+    mbedtls_ssl_conf_ca_chain( &conf, &cacert, NULL );
+    mbedtls_ssl_conf_rng( &conf, mbedtls_ctr_drbg_random, &ctr_drbg );
+//'    mbedtls_ssl_conf_dbg( &conf, my_debug, stdout );
+
+    if( ( ret = mbedtls_ssl_setup( &ssl, &conf ) ) != 0 )
+    {
+        mbedtls_printf( " failed\n  ! mbedtls_ssl_setup returned %d\n\n", ret );
+        goto exit;
+    }
+
+    if( ( ret = mbedtls_ssl_set_hostname( &ssl, "mbed TLS Server 1" ) ) != 0 )
+    {
+        mbedtls_printf( " failed\n  ! mbedtls_ssl_set_hostname returned %d\n\n", ret );
+        goto exit;
+    }
+
+    mbedtls_ssl_set_bio( &ssl, &server_fd, mbedtls_net_send, mbedtls_net_recv, NULL );
+
+    /*
+     * 4. Handshake
+     */
+    mbedtls_printf( "  . Performing the SSL/TLS handshake..." );
+  //  fflush( stdout );
+
+    while( ( ret = mbedtls_ssl_handshake( &ssl ) ) != 0 )
+    {
+        if( ret != MBEDTLS_ERR_SSL_WANT_READ && ret != MBEDTLS_ERR_SSL_WANT_WRITE )
+        {
+            mbedtls_printf( " failed\n  ! mbedtls_ssl_handshake returned -0x%x\n\n", -ret );
+            goto exit;
+        }
+    }
+
+    mbedtls_printf( " ok\n" );
+
+    /*
+     * 5. Verify the server certificate
+     */
+    mbedtls_printf( "  . Verifying peer X.509 certificate..." );
+
+    /* In real life, we probably want to bail out when ret != 0 */
+    if( ( flags = mbedtls_ssl_get_verify_result( &ssl ) ) != 0 )
+    {
+        char vrfy_buf[512];
+
+        mbedtls_printf( " failed\n" );
+
+        mbedtls_x509_crt_verify_info( vrfy_buf, sizeof( vrfy_buf ), "  ! ", flags );
+
+        mbedtls_printf( "%s\n", vrfy_buf );
+    }
+    else
+        mbedtls_printf( " ok\n" );
+
+    /*
+     * 3. Write the GET request
+     */
+    mbedtls_printf( "  > Write to server:" );
+    //fflush( stdout );
+
+    len = sprintf( (char *) buf, GET_REQUEST );
+    
+                /* Send the request */
+        //    strRequest  =(char *)malloc(BUFSIZE);
+
+//read postdata from file
+    		fp = fopen(BEETLES_APP_ROOT"res\\sounds\\6890.amr", "rb");
+   		 if(fp == NULL)
+    		{
+		mbedtls_printf("open 2 error. please check the path of file,and make sure you have permission to read it.\n");
+                goto exit;
+    		} 
+	//	memset(strRequest, 0, BUFSIZE);	
+		//sprintf(name,"%s", strrchr(argv[1], '/') + 1);
+		//sprintf(strRequest,Reqpayload_part1,name);
+	
+	//	contlen = (int)get_file_size(argv[1])+strlen(strRequest)+strlen(end);
+	//	printf("content lenth %d bytes !\n", contlen);
+
+		/*ssl Establish a new client/server context.*/
+//send Reqhead
+		//memset(strRequest, 0, BUFSIZE);	
+		//sprintf(strRequest,Reqhead,contlen);
+ 
+		while( ( ret = mbedtls_ssl_write( &ssl, (uint8_t *)Reqhead, strlen(Reqhead) ) ) <= 0 )
+		{
+		if( ret != MBEDTLS_ERR_SSL_WANT_READ && ret != MBEDTLS_ERR_SSL_WANT_WRITE )
+		{
+		    mbedtls_printf( " failed\n  ! mbedtls_ssl_write returned %d\n\n", ret );
+            goto exit;
+		}
+		}
+
+		for( i = 0; i < strlen(Reqhead); i++)
+				mbedtls_printf("%c", ((uint8_t *)Reqhead)[i]);
+		mbedtls_printf("Reqhead %d bytes send OK!\n", ret);
+
+//send Reqpayload	
+//send Reqpayload_part1
+	//	memset(strRequest, 0, BUFSIZE);	
+		//sprintf(name,"%s", strrchr(argv[1], '/') + 1);
+		//sprintf(strRequest,Reqpayload_part1,name);
+
+		contlen=0;
+		while( ( ret = mbedtls_ssl_write( &ssl, (uint8_t *)Reqpayload_part1, strlen(Reqpayload_part1) ) ) <= 0 )
+		{
+        		if( ret != MBEDTLS_ERR_SSL_WANT_READ && ret != MBEDTLS_ERR_SSL_WANT_WRITE )
+        		{
+        		    mbedtls_printf( " failed\n  ! mbedtls_ssl_write returned %d\n\n", ret );
+        		    goto exit;
+        		}
+		}
+		for( i = 0; i < strlen(Reqpayload_part1); i++)
+				mbedtls_printf("%c", ((uint8_t *)Reqpayload_part1)[i]);
+		mbedtls_printf("Reqpayload_part1 %d bytes send OK!\n", ret);
+		contlen+=ret;
+
+//send file_data
+		/*read file in hex and store as string */
+		read_count=0;
+		tolsend=0;
+		memset(hex_buf, 0, HEX_BUFFER);	
+		while((read_count = fread(hex_buf, sizeof(unsigned char), HEX_BUFFER, fp))>0)
+		{
+	 		mbedtls_printf("\nread_count  = %d\n", read_count); 
+			while( ( ret = mbedtls_ssl_write( &ssl, (uint8_t *)hex_buf, read_count ) ) <= 0 )
+			{
+			if( ret != MBEDTLS_ERR_SSL_WANT_READ && ret != MBEDTLS_ERR_SSL_WANT_WRITE )
+			{
+			    mbedtls_printf( " failed\n  ! mbedtls_ssl_write returned %d\n\n", ret );
+			    goto exit;
+			}
+		        }
+			mbedtls_printf("\nssl_write  = %d\n", ret); 
+			tolsend+=ret;
+		for( i = 0; i < ret; i++)
+				mbedtls_printf("%c", hex_buf[i]);
+		}
+		//printf("read %d .\n", read_count);
+		if(ferror(fp) != 0)
+		{
+		mbedtls_printf("\n ferror error=%d.\n",ferror(fp) );
+               // goto exit;
+		}
+		if(feof(fp) == 1)
+		{
+		mbedtls_printf("\nfeof(fp) == 1.\n");    
+		//exit(1);
+		}
+		fclose(fp);
+		
+		contlen+=tolsend;
+		
+//send end   		
+		for( i = 0; i < strlen(end); i++)
+				mbedtls_printf("%c", ((uint8_t *)end)[i]);
+		//tolsend=0;
+		//ret=0;
+		//while(strlen(end)>tolsend)
+		while( ( ret = mbedtls_ssl_write( &ssl, (uint8_t *)end, strlen(end) ) ) <= 0 )
+		{
+		if( ret != MBEDTLS_ERR_SSL_WANT_READ && ret != MBEDTLS_ERR_SSL_WANT_WRITE )
+		{
+		    mbedtls_printf( " failed\n  ! mbedtls_ssl_write returned %d\n\n", ret );
+		    goto exit;
+		}
+		}
+		mbedtls_printf("\nend %d bytes send ok!\r\n",ret);
+		contlen+=ret;
+		mbedtls_printf("\ncontlen %d bytes send ok!\r\n",contlen);
+              //  free(strRequest);
+/*
+    while( ( ret = mbedtls_ssl_write( &ssl, buf, len ) ) <= 0 )
+    {
+        if( ret != MBEDTLS_ERR_SSL_WANT_READ && ret != MBEDTLS_ERR_SSL_WANT_WRITE )
+        {
+            mbedtls_printf( " failed\n  ! mbedtls_ssl_write returned %d\n\n", ret );
+            goto exit;
+        }
+    }
+
+    len = ret;
+    mbedtls_printf( " %d bytes written\n\n%s", len, (char *) buf );
+    */
+
+    /*
+     * 7. Read the HTTP response
+     */
+    mbedtls_printf( "  \n< Read from server:" );
+   // fflush( stdout );
+
+    do
+    {
+        len = sizeof( buf ) - 1;
+        memset( buf, 0, sizeof( buf ) );
+        ret = mbedtls_ssl_read( &ssl, buf, len );
+
+        if( ret == MBEDTLS_ERR_SSL_WANT_READ || ret == MBEDTLS_ERR_SSL_WANT_WRITE )
+            continue;
+
+        if( ret == MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY )
+            break;
+
+        if( ret < 0 )
+        {
+            mbedtls_printf( "failed\n  ! mbedtls_ssl_read returned %d\n\n", ret );
+            break;
+        }
+
+        if( ret == 0 )
+        {
+            mbedtls_printf( "\n\nEOF\n\n" );
+            break;
+        }
+
+        len = ret;
+       // mbedtls_printf( " %d bytes read\n\n%s", len, (char *) buf );
+       mbedtls_printf( " %d bytes read\n", len);
+       for(i=0;i<len;i++)
+        mbedtls_printf("%c", ((uint8_t *)buf)[i]);
+    }
+    while( 1 );
+
+    mbedtls_ssl_close_notify( &ssl );
+
+exit:
+
+#ifdef MBEDTLS_ERROR_C
+    if( ret != 0 )
+    {
+        char error_buf[100];
+        mbedtls_strerror( ret, error_buf, 100 );
+        mbedtls_printf("Last error was: %d - %s\n\n", ret, error_buf );
+    }
+#endif
+   // free(readbuf);
+    //free(writebuf);
+
+    mbedtls_net_free( &server_fd );
+
+    mbedtls_x509_crt_free( &cacert );
+    mbedtls_ssl_free( &ssl );
+    mbedtls_ssl_config_free( &conf );
+    mbedtls_ctr_drbg_free( &ctr_drbg );
+    mbedtls_entropy_free( &entropy );
+
+#if defined(_WIN32)
+    mbedtls_printf( "  + Press Enter to exit this program.\n" );
+    fflush( stdout ); getchar();
+#endif
+
+ //   return( ret );
+ return;
+}
+
+void ssl_client1_init(void)
+{	
+	eLIBs_printf("ssl_client1_main\n");
+	ssl_client1_thread_id = sys_thread_new("ssl_client1_main", ssl_client1_main, NULL, 0x8000, KRNL_priolevel3);	
+}
+
+#endif /* MBEDTLS_BIGNUM_C && MBEDTLS_ENTROPY_C && MBEDTLS_SSL_TLS_C &&
+          MBEDTLS_SSL_CLI_C && MBEDTLS_NET_C && MBEDTLS_RSA_C &&
+          MBEDTLS_CERTS_C && MBEDTLS_PEM_PARSE_C && MBEDTLS_CTR_DRBG_C &&
+          MBEDTLS_X509_CRT_PARSE_C */

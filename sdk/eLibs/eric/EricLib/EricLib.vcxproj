@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{AFBAD51F-F357-4855-87A5-DB2FC49F3D9C}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>EricLib</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <IncludePath>.\SDL-1.2.15\include;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LibraryPath>.\SDL-1.2.15\lib\x86;$(LibraryPath)</LibraryPath>
+    <OutDir>..\output_x86\</OutDir>
+    <TargetName>eric</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;_CRT_SECURE_NO_WARNINGS;WINDOWS_ERIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\animation.c" />
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\core.c" />
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\display.c" />
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\eric_interface.c" />
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\font.c" />
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\layer.c" />
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\mixing.c" />
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\os.c" />
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\pic.c" />
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\res.c" />
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\sound.c" />
+    <ClCompile Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\sprite.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\animation.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\core.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\display.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\eric_interface.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\font.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\layer.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\mixing.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\os.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\os_porting.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\pic.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\res.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\sound.h" />
+    <ClInclude Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\sprite.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\SDL-1.2.15\lib\x86\SDL.lib" />
+    <Library Include="..\..\..\..\..\..\Kingvan%27sDocuments\Kingvan\c500_net_theater\eLibs\eric\EricLib\SDL-1.2.15\lib\x86\SDLmain.lib" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

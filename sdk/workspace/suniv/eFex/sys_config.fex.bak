@@ -1,0 +1,787 @@
+;---------------------------------------------------------------------------------------------------------
+; 说明： 脚本中的字符串区分大小写，用户可以修改"="后面的数值，但是不要修改前面的字符串
+; 描述gpio的形式：Port:端口+组内序号<功能分配><内部电阻状态><驱动能力><输出电平状态>
+; pinName = port:P[A-J]<CFG><PULL><DRV_LEVEL><DATA>
+;---------------------------------------------------------------------------------------------------------
+
+[update_key]
+;----------------------------------------------------------------------------------
+;-------key_type  0:不需要强制升级   1:单个按键    2:两个按键组合             -------
+;----------------------------------------------------------------------------------
+key_type  = 0
+
+;----------------------------------------------------------------------------------
+;------------------   以下是只有单个按键(0:拉低  1:拉高)的情况   --------------------
+;----------------------------------------------------------------------------------
+key_value0  = 0
+port0		= 1
+port_num0   = 1 
+
+;----------------------------------------------------------------------------------
+;----------------------       以下是组合按键        ------------------------------
+;----------------------------------------------------------------------------------
+key_value1  = 0
+port1		= 1
+port_num1   = 1
+
+key_value2  = 0
+port2		= 1
+port_num2   = 2
+
+;----------------------------------------------------------------------------------
+;----------------    以下是矩阵按键一个输出，两个输入的情况    -----------------------
+;----------------------------------------------------------------------------------
+
+;key_value1		= 0
+;port_input1	= 1
+;port_input_num1	= 0 
+
+;port_input2	= 1
+;port_input_num2	= 1
+
+;port_output	= 1
+;port_output_num	= 2
+
+[platform]
+next_work	= 2
+;注意: 修改wifi复位IO口, 和中断IO口; SD卡0必须是4线卡的配置
+;---------------------------------------
+;-------------wifi reset ---------------
+;---------------------------------------
+[wifi_para]
+;gpiotype  没有这个标识就是通用GPIO  ;
+;gpiotype  =0  表示通用 gpio
+;gpiotype  =1  表示标识扩展 IO 
+;pinbit	表示bit2   	0表示bit[0]开始
+gpiotype		= 0
+pinbit		= 1
+wifi_reset_used = 1
+used_card_no    = 0x01
+reset_pin       = port:PD16<1><1><default><1>
+
+;---------------------------------------
+;-------------wifi INIT ---------------
+;---------------------------------------
+wifi_init_used = 1
+init_pin        = port:PE12<6><default><default><default>
+
+;----------------------------------------------------------------------------------
+; system configuration
+;----------------------------------------------------------------------------------
+; storage_type 0:nand 1:sd 2:emmc 3:spinor 4:emmc3 5:spinand 6:sd1
+; usb_set_address_delay_time 设置烧录过程中usb初始化时设置address的延时，用于解决烧录过程中出现设备不识别的情况，一般为10,50,100
+; 最好不要超过100
+[target]
+debugenable		= 0
+storage_mode    = 0
+boot_clock      = 408
+core_vol        = 1100
+storage_type    = 3
+usb_set_address_delay_time = 15
+debug_log		= 1
+
+[product]
+eraseflag       = 0
+jtag            = 1
+
+[card_boot]
+logical_start   = 40960
+
+[card_boot0_para]
+card_ctrl       = 0
+card_high_speed = 1
+card_line       = 1
+SDC_CLK         = port:PF2<2><default><default><default>
+SDC_CMD         = port:PF3<2><default><default><default>
+SDC_D0          = port:PF1<2><default><default><default>
+;SDC_D1          = port:PF0<2><default><default><default>
+;SDC_D2          = port:PF5<2><default><default><default>
+;SDC_D3          = port:PF4<2><default><default><default>
+
+;[card_boot1_para]
+;card_ctrl       = 1
+;card_high_speed = 1
+;card_line       = 1
+;SDC_CLK         = port:PC0<3><default><default><default>
+;SDC_CMD         = port:PC1<3><default><default><default>
+;SDC_D0          = port:PC2<3><default><default><default>
+
+[iis_para]
+IIS_MCLK	    = port:PD7<3><default><default><default>
+IIS_BCLK	    = port:PD8<3><default><default><default>
+IIS_LRCK	    = port:PD9<3><default><default><default>
+IIS_DI		    = port:PD10<3><default><default><default>
+IIS_DO0		    = port:PD11<3><default><default><default>
+
+[twi_para]
+twi_port        = 0
+twi_scl         = port:PA6<2>
+twi_sda         = port:PA7<2>
+
+[uart_para]
+;uart_debug_port = 0
+;uart_debug_tx   = port:PF2<3>
+;uart_debug_rx   = port:PF4<3>
+
+uart_debug_port = 1
+uart_debug_tx   = port:PA2<5>
+uart_debug_rx   = port:PA3<5>
+
+;uart_debug_port = 2
+;uart_debug_tx   = port:PE7<3>
+;uart_debug_rx   = port:PE8<3>
+
+;//通过配置jtag_para的第五个gpio，作为Boot阶段power on IO 口。具体IO口须根据具体硬件自行配置
+[jtag_para]
+jtag_enable     = 0
+;jtag_ms         = port:PF0<3>
+;jtag_ck         = port:PF5<3>
+;jtag_do         = port:PF3<3>
+;jtag_di         = port:PF1<3>
+
+[twi0_para]
+twi0_used       = 0
+;twi_scl         = port:PD12<3><default><default><default>
+;twi_sda         = port:PD0<3><default><default><default>
+
+[twi1_para]
+twi1_used       = 0
+twi1_scl        = port:PB0<3><default><default><default>
+twi1_sda        = port:PB1<3><default><default><default>
+
+[twi2_para]
+twi2_used       = 1
+twi2_scl        = port:PE0<4><default><default><default>
+twi2_sda        = port:PE1<4><default><default><default>
+
+[uart_para0]
+uart_used       = 0
+uart_port       = 0
+uart_type       = 2
+;uart_debug_rx   = port:PE0<5>
+;uart_debug_tx   = port:PE1<5>
+;uart0_rx   = port:PE0<5>
+;uart0_tx   = port:PE1<5>
+
+[uart_para1]
+;uart_used       = 1
+;uart_port       = 1
+;uart_type       = 2
+;uart1_rx        = port:PA2<5>
+;uart1_tx        = port:PA3<5>
+
+;[uart_para2]
+;uart_used       = 0
+;uart_port       = 2
+;uart_type       = 2
+;uart_debug_tx   = port:PE7<3>
+;uart_debug_rx   = port:PE8<3>
+
+
+[power_para]
+power_used = 0
+power_msg       = 0x38
+power_twi       = 0
+;power_on   = port:PE10<1><default><default><default>
+;charge_status = port:PA4<0><default><default><default>
+adc_exp	= 1027
+adc_exp_tp = 900
+;amp_power  = port:PE2<1><default><default><default>
+
+[rtc_para]
+;2:PCF8563
+;3: UART_RTC
+rtc_exist = 3
+inner_timer     = 1
+
+
+[display_mode]
+pvp_mode		= 1
+
+[tvout_para]
+tv_en = port:PC11<1><2><1><1>
+
+[auto_test_para]
+auto_test_enable = 0
+
+[matrixkey_para]
+period		= 5
+pw_off_time	= 2000
+row_num		= 2
+;pinName	= port:P[A-J]<CFG><PULL><DRV_LEVEL><DATA>
+;input_row1	= port:PC13<0><2><1><1>
+;input_row2	= port:PC14<0><2><1><1>
+;output_col	= port:PC15<1><1><1><1>
+;pw_off		= port:PA3<0><default><default><default>
+
+
+[sddet_para]
+;gpiotype  没有这个标识就是通用GPIO  ;
+;gpiotype  =0  表示通用 gpio
+;gpiotype  =1  表示标识扩展 IO 
+;pinbit	表示bit2   	0表示bit[0]开始
+gpiotype		= 1
+pinbit		= 2
+;detect_pin	= port:PE11<0><1><1>
+
+;msdet_para	= port:PE3<0><1><1>
+
+[sdcard_global]
+used_card_no    = 0x01
+;used_card_no	= 0x01, when use card0
+;used_card_no	= 0x02, when use card1
+;used_card_no	= 0x03, when use card0 & card1
+
+[sdcard0_para]
+bus_width     = 1
+SDC_CLK         = port:PF2<2><default><default><default>
+SDC_CMD         = port:PF3<2><default><default><default>
+SDC_D0          = port:PF1<2><default><default><default>
+;SDC_D1          = port:PF0<2><default><default><default>
+;SDC_D2          = port:PF5<2><default><default><default>
+;SDC_D3          = port:PF4<2><default><default><default>
+
+[sdcard1_para]
+bus_width     = 1
+SDC_CLK         = port:PC0<3><default><default><default>
+SDC_CMD         = port:PC1<3><default><default><default>
+SDC_D0          = port:PC2<3><default><default><default>
+
+
+[audio_para]
+hp_driver_need  = 0
+;PA_SHDN	= port:PE0<1><1><default><1>
+
+[tp_para]
+if_reverse      = 0
+type 	= 0
+int = port:PE2<0><default><default><default>
+reset = port:PE3<0><default><default><default>
+;;0:positive 1: negative 2:low 3:high
+irq_mode = 1
+
+mapping_en = 1
+
+screen_max_x = 800
+screen_max_y = 480
+
+modify_reg = 0
+touch_level = 80
+
+
+[spi_global]
+spi_used        = 0x01
+
+;spi0 muliplex with nand and spi1 multiplex with dram
+;g_load_sys_part	1:load	0 or other: unload
+[spi0_para]
+g_load_sys_part	= 0
+spi_cs_bitmap   = 0x01
+SPI_CS0	        = port:PC1<2><default><default><default>
+SPI_CLK		    = port:PC0<2><default><default><default>
+SPI_MOSI	    = port:PC3<2><default><default><default>
+SPI_MISO	    = port:PC2<2><default><default><default>
+
+;[spi1_para]
+;spi_cs_bitmap	= 0x01
+;SPI_CS0	        = port:PE7<4><default><default><default>
+;SPI_CLK			= port:PE9<4><default><default><default>
+;SPI_MOSI		= port:PE8<4><default><default><default>
+;SPI_MISO		= port:PE10<4><default><default><default>
+
+[ir_para]
+;IR_RX	        = port:PE11<4><default><default><default>
+
+[lcd0_para]
+lcd_power_used	= 0
+;lcd_power		= port:PA0<1><default><default><1>
+
+lcd_bl_en_used	= 1
+lcd_bl_en       = port:PE6<0><0><default><default>
+
+lcd_pwm_used = 0
+;lcd_pwm = port:PE12<4><0><default><default>
+;lcd_pwm = port:PA2<3><0><default><default>
+
+;lcdd0		= port:PE0<3><default><default><default>
+;lcdd1		= port:PE1<3><default><default><default>
+lcdd2		= port:PD0<2><default><default><default>
+lcdd3		= port:PD1<2><default><default><default>
+lcdd4		= port:PD2<2><default><default><default>
+lcdd5		= port:PD3<2><default><default><default>
+lcdd6		= port:PD4<2><default><default><default>
+lcdd7		= port:PD5<2><default><default><default>
+;lcdd8		= port:PE2<3><default><default><default>
+;lcdd9		= port:PE3<3><default><default><default>
+lcdd10		= port:PD6<2><default><default><default>
+lcdd11		= port:PD7<2><default><default><default>
+lcdd12		= port:PD8<2><default><default><default>
+lcdd13		= port:PD9<2><default><default><default>
+lcdd14		= port:PD10<2><default><default><default>
+lcdd15		= port:PD11<2><default><default><default>
+;lcdd16		= port:PE4<3><default><default><default>
+;lcdd17		= port:PE5<3><default><default><default>
+lcdd18		= port:PD12<2><default><default><default>
+lcdd19		= port:PD13<2><default><default><default>
+lcdd20		= port:PD14<2><default><default><default>
+lcdd21		= port:PD15<2><default><default><default>
+lcdd22		= port:PD16<2><default><default><default>
+lcdd23		= port:PD17<2><default><default><default>
+lcdclk		= port:PD18<2><default><default><default>
+lcdde		= port:PD19<2><default><default><default>
+lcdhsync	= port:PD20<2><default><default><default>
+lcdvsync	= port:PD21<2><default><default><default>
+
+[csi0_para]
+;===========[CLK+DATA 12 port]================================
+CSI0_PCK 	  = port:PE02<2><default><default><default>
+;CSI0_CK	 	  = port:PE11<2><default><default><default>
+;CSI0_HSYNC 	= port:PE00<2><default><default><default>
+;CSI0_VSYNC	= port:PE01<2><default><default><default>
+;CSI0_D0	 	  = port:PE03<2><default><default><default>
+;CSI0_D1	 	  = port:PE04<2><default><default><default>
+CSI0_D2  	  = port:PE05<0><default><default><default>
+CSI0_D3  	  = port:PE06<0><default><default><default>
+CSI0_D4  	  = port:PE07<0><default><default><default>
+CSI0_D5	 	  = port:PE08<0><default><default><default>
+CSI0_D6  	  = port:PE09<0><default><default><default>
+;CSI0_D7  	  = port:PE10<2><default><default><default>
+;===========IO口有无以及位置根据方案而定，请查看原理图========
+;CSI0_PWDN		= port:PC2<1><default><default><default>
+;CSI0_RST		= port:PC3<1><default><default><default>
+CSI0_PWREN		= port:PA15<1><default><default><default>
+;=============================================================
+
+;--------------------------------------------------------
+;                       USB参数
+;--------------------------------------------------------
+
+[usb_para]
+usb_global_enable  = 1
+;usbd_func 0:默认massstorage 1：hid 2：cdc
+usbd_func      = 0
+usbc_num           = 1
+
+;0:显示本地盘符和sd卡盘符 1:只显示sd卡盘符 2:只显示本地盘符
+mode		   = 0
+
+
+;--------------------------------------------------------
+;                   USB0控制标志
+;usb_scan_delay 1:3秒检测一次 2: 6秒 3: 9秒 ; 默认是1;
+;--------------------------------------------------------
+[usbc0]
+usb_enable          = 1
+usb_port_type       = 2
+usb_detect_type     = 3
+;usb_id_gpio         = port:PD2<0><1><default><default>
+;usb_det_vbus_gpio   = port:PC10<0><0><default><default>
+;usb_drv_vbus_gpiotype  =0  表示通用 gpio
+;usb_drv_vbus_gpiotype  =1  表示标识扩展 IO 
+usb_drv_vbus_gpiotype = 1
+usb_drv_vbus_gpio = 128
+
+[monitor_para]
+;internal_card	= 1
+;--------------------------------------------------------
+;                       DRAM
+;--------------------------------------------------------
+[dram_para]
+baseaddr            = 0x80000000
+size                = 0
+clk                 = 168
+access_mode         = 1
+cs_num              = 1
+ddr8_remap          = 0
+sdr_ddr             = 1
+bwidth              = 16
+col_width           = 10
+row_width           = 13
+bank_size           = 4
+cas                 = 4
+
+
+[standby_eint_para]
+;pio_pin  = port:PD1<6><default><default><default>
+;eint_num = 1
+;trigger_condition = 2
+
+[pwm1_para]
+;pwm1 = port:PE6<3><0><default><default>
+
+
+;--------------------------------------------------------
+;                       DISPALY
+;--------------------------------------------------------
+[display]
+out_type            = 0
+
+lcd_swap            = 0
+lcd_x               = 800
+lcd_y               = 480
+lcd_dclk_div		= 8
+sta_dly	            = 10
+lcd_basic_valid     = 0
+lcd_uf              = 0
+lcd_vt              = 1050
+lcd_ht              = 1055
+lcd_vbp             = 34
+lcd_hbp             = 215
+lcd_if			    = 0
+lcd_hv_if           = 0
+lcd_hv_smode        = 0
+lcd_hv_s888_if      = 0
+lcd_hv_syuv_if      = 0
+lcd_hv_vspw         = 0
+lcd_hv_hspw         = 0
+lcd_hv_lde_used     = 0
+lcd_hv_lde_iovalue  = 0
+lcd_cpu_if          = 0
+lcd_io_cfg0         = 0x04000000
+lcd_io_cfg1         = 0
+
+;--------------------------------------------------------
+;nor 型号配置样例
+;[spinor_para]
+;spinor_patten_num = 2 ;nor 型号配置项的个数
+;
+;[spinor0]          ;第1款nor 的配置(旺宏)
+;rdid=0x001620c2    ;nor的rdid，如果驱动不支持该型号的nor，则会在串口打印出其rdid
+;capaticy=32        ;nor容量，单位M bit
+;freq_read=33000000 ;nor的读指令的频率，根据nor的spsc来填写
+;freq=86000000      ;除了读指令以外其它指令的频率，根据nor的spsc来填写
+;
+;[spinor1]          ;第2款nor 的配置(WINBON)
+;rdid=0x001630EF    ;
+;capaticy=32        ;
+;freq_read=33000000 ;
+;freq=50000000      ;
+;--------------------------------------------------------
+
+[spinor_para]
+spinor_patten_num = 22
+
+[spinor0]
+rdid=0x001620c2
+capaticy=32
+freq_read=20000000
+freq=50000000
+
+;PM25LQ032C
+[spinor1]
+rdid=0x00469d7f
+capaticy=32
+freq_read=20000000
+freq=50000000
+
+[spinor2]     
+rdid=0x001740EF
+capaticy=64
+freq_read=20000000
+freq=50000000
+
+;BG
+[spinor3]
+rdid=0x001640e0
+capaticy=32
+freq_read=20000000
+freq=50000000
+
+;mx25l6406e
+[spinor4]
+rdid=0x001720c2
+capaticy=64
+freq_read=20000000
+freq=50000000
+
+;GD25Q64
+[spinor5]
+rdid=0x001740c8
+capaticy=64
+freq_read=20000000
+freq=50000000
+
+;mx25l6406e
+[spinor6]
+rdid=0x001820c2
+capaticy=64
+freq_read=20000000
+freq=50000000
+
+;EON EN25QH64A
+;MK25Q64FVS1G
+[spinor7]
+rdid=0x0017701C
+capaticy=64
+freq_read=20000000
+freq=50000000
+
+;MK25Q32FVS1G
+[spinor8]
+rdid=0x001640ef
+capaticy=32
+freq_read=20000000
+freq=50000000
+
+;AMIC A25LQ64
+[spinor9]
+rdid=0x00174037
+capaticy=64
+freq_read=20000000
+freq=50000000
+
+;XD32M
+[spinor10]
+rdid=0x0016ffff
+capaticy=32
+freq_read=20000000
+freq=50000000
+
+;XD32M
+[spinor11]
+rdid=0x0016ba20
+capaticy=32
+freq_read=20000000
+freq=50000000
+
+;XMC25QH64A
+[spinor12]
+rdid=0x00177020
+capaticy=64
+freq_read=20000000
+freq=50000000
+
+;MK 25Q64ASIG
+[spinor13]
+rdid=0x0017701c
+capaticy=64
+freq_read=20000000
+freq=50000000
+
+;MK W25Q64J0SIG
+[spinor14]
+rdid=0x001770ef
+capaticy=64
+freq_read=20000000
+freq=50000000
+
+;KH25L12835FM2I-10G
+[spinor15]
+rdid=0x001820c2
+capaticy=128
+freq_read=20000000
+freq=50000000
+
+;XT 25F64JBSSIGU
+[spinor16]
+rdid=0x0017400B
+capaticy=64
+freq_read=20000000
+freq=50000000
+
+[spinor17]
+rdid = 0x001840ef
+capaticy=128
+freq_read=20000000
+freq=50000000
+
+[spinor18]
+rdid = 0x00186020
+capaticy=128
+freq_read=20000000
+freq=50000000
+
+[spinor19]
+rdid = 0x00187020
+capaticy=128
+freq_read=20000000
+freq=50000000
+
+[spinor20]
+rdid = 0x001840a1
+capaticy=128
+freq_read=20000000
+freq=50000000
+
+[spinor21]
+rdid = 0x0017405e
+capaticy=64
+freq_read=20000000
+freq=50000000
+
+
+;--------------------------------------------------------
+; Bat_Cap注释:使用的电池容量,mAh表示.
+; Discharge_current_Rate:如果无外部BAT--IPSOUT并联的PMOS,
+; 此出为10;如果有,则为总电流除以AXP18X内部流过的电流再乘10.
+; 如35表示BAT总电流是从AXP18X内部流过电流的3.5倍.初始可将此
+; 处设置为10,然后进入监控界面看内部流过的电流,并用万用表量
+; 测电池端实际总电流来获得参数值.
+;--------------------------------------------------------
+[power]
+Battery_cap    = 2200
+Discharge_rate = 10
+
+
+;--------------------------------------------------------
+; boot阶段使用的参数
+;--------------------------------------------------------
+[boot_extend]
+hold_key_min  = 0xf0000000
+hold_key_max  = 0xf0000000
+vol_threshold = 3500
+
+;卡升级结束是否重启系统 1:重启  0：否
+[modupdate]
+reset	=	1
+poweroff	= 0
+
+;--------------------------------------------------------
+;               mbr的大小, 以Kbyte为单位
+;--------------------------------------------------------
+[mbr]
+size = 1
+
+
+;--------------------------------------------------------
+;                   分区配置
+;  当前分区的个数.
+;
+;  [part_num]
+;      num     = 1        ;//有1个分区
+;
+;  partition 定义范例:
+;    [partition0]         ;//第0个分区
+;    class_name  = DISK   ;//设备类名, 如:"DISK".
+;    name        = ROOTFS ;//设备节点名.  如:"ROOTFS".
+;    size_hi     = 0      ;//分区大小的高32位, 单位: Kbyte.
+;    size_lo     = 2696   ;//分区大小的低32位, 单位: Kbyte.
+;
+; 注：1、name唯一, 不允许同名
+;     2、最大分区号为6
+;     3、class_name和name最大12个字符
+;     4、size_hi + size_lo = 0, 表示此分区不存在
+;--------------------------------------------------------
+[part_num]
+num = 2
+
+[partition0]
+    class_name  = "DISK"
+    name        = "ROOTFS"
+    size_hi     = 0
+    size_lo     = 7663
+
+[partition1]
+    class_name  = "DISK"
+    name        = "SYSDATAFS"
+    size_hi     = 0
+    size_lo     = 256
+
+;********************************************************************************************************************
+;                     固件包下载位置 ： 把某个固件包下载到指定分区, 下载次数最大为7次
+;
+;[downloadi]                                //固件包0下载位置
+;    part_name      = SYSDATAFS             //分区名
+;    pkt_name       = ROOTFS_000000000      //固件包名称
+;    verify_file    = VERIFY_000000000      //校验文件名称
+;
+; 注：1、 downloadi 表示第i次下载固件, download 唯一, 请不要随意修改
+;     2、 part_num 为分区号, 即固件下载的位置
+;     3、 pkt_name 固件包名称. 最大长度为16byte, 且名称固定. 可参考"..\\ePDK\workspace\suni\liveclick\image.cfg"
+;     4、 verify_file 为校验文件名称. 可参考"..\\ePDK\workspace\suni\liveclick\image.cfg"
+;     5、 pkt_name 内容不填, 表示本次下载取消.  verify_file内容不填, 表示不需要校验.
+;
+; 如：要把固件包zdisk.img, 下载在到SYSDATAFS分区里。其配置为：
+; [download0]
+;      part_name   = SYSDATAFS
+;      pkt_name     = ROOTFS_000000000
+;      verify_file  = VERIFY_000000000
+;********************************************************************************************************************
+[down_num]
+down_num = 1
+
+[download0]
+part_name   = "ROOTFS"
+pkt_name    = "ROOTFS_000000000"
+verify_file = "VERIFY_000000000"
+encrypt     = 0
+;------------------------------------------------------;
+;CVBS检测IO口定义
+;back_io_data = 1表示高电平检测有效
+;back_io_data = 0表示低电平检测有效
+;------------------------------------------------------
+;[back_io]
+;back_io_used = 1
+;back_io_data = 0
+;back_input_io   = port:PE7<0>
+; 快速倒车有效
+
+;------------------------------------------------------
+;开机cvbs配置
+;cvbs_enable		表示是否需要cvbs显示:0 关闭 1开启
+;select_tvd_uvc  	0：tvd,1:uvc
+;nosignal_pic_enable 	表示cvbs无信号时是否显示图片  0关闭 1开启
+;dir			表示旋转角度 0:0 1:90 2:180 3:270 
+;channel		表示输入通道号 0:通道0 1:通道1
+;无信号图片存放路径:\workspace\suniv\beetles\ramfs\res
+;------------------------------------------------------
+[kernel_cvbs_para]
+cvbs_enable = 0
+select_tvd_uvc = 0
+dir = 0
+channel = 0
+;------------------------------------------------------
+;快速LOGO配置
+;logo_enable表示快速logo显示： 0 关闭 1开启
+;若开启快速logo，需要在应用调用esKSRV_CloseLogo()关闭logo，同时shell部分logo应关闭
+;若关闭快速logo，应开启shell部分logo
+;开机logo存放路径：\workspace\suniv\beetles\ramfs\res
+;------------------------------------------------------
+[kernel_logo_para]
+logo_enable = 1
+;------------------------------------------------------
+;mod_mixture moudle param 
+;boot_logo_en: 		boot_logo使能 1快速logo，在加载D盘前可以显示开机logo; logo_type=1|2时，boot_logo_en一定要为0;
+;logo_type: 			logo类型 0 静态logo, 1 可切换logo, 2 动画
+;picture_type: 		图片格式 0 jpg, 1 bmp(bmp图片支持az100压缩与不压缩)
+;logo_enlarge:    缩放功能 0不放大，1放大至全屏，2放大2倍
+;
+;ani_total_frame: 帧数，动画有效
+;ani_inter_time:	帧间隔 单位1代表10ms 动画有效
+;
+;carback_en:			快速倒车使能
+;carback_io_used:	快速倒车引脚使能 
+;back_io_data:		引脚特性1表示高电平检测有效， 0表示低电平检测有效
+;carback_input_io:引脚IO
+;channel_select ：表示TVD通道0：通道0 1：通道1
+;dir：            表示旋转角度：0 0° 1 90° 2 180° 3 270°
+nosignal_pic_enable; 0: cvbs无信号黑屏; 1:cvbs无信号显示一张图片，图片路径\workspace\suniv\rootfs\res\picture\nosignal.bmp
+
+;note
+; boot logo需要把图片重命名为logo.fex，并放在\workspace\suniv\rootfs下
+; index.bin(保存显示第几张图片)，logo1.bin~logon.bin（图片重命名而来），放在\workspace\suniv\rootfs\res\picture下
+; 普通静态logo只需要logo1.bin
+; 可切换logo需要index.bin及logo1.bin~logon.bin，mod_logo读取index.bin，显示第几张logo图片，应用改写index.bin文件，以达到设置切换的目的
+; 动画需要logo1.bin~logon.bin
+; boot logo需要index.bin, 用来查询D盘是否已经挂载。
+;
+;------------------------------------------------------
+[mixture_para]
+boot_logo_en = 1
+;static  switch  animation
+logo_type					= 0
+;jpg bmp
+picture_type			=	0
+logo_enlarge      = 0
+
+; 动画有效
+ani_total_frame		= 12
+ani_inter_time		= 10
+carback_en				= 0
+carback_io_used 			= 1
+carback_io_data 			= 1
+carback_input_io   = port:PG3<0><default><default><default>
+channel_select = 0
+dir = 0
+nosignal_pic_enable = 1
+

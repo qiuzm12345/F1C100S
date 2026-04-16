@@ -1,0 +1,32 @@
+;/*
+;*********************************************************************************************************
+;*                                                    MELIS
+;*                                    the Easy Portable/Player Develop Kits
+;*                                                Spinor Module
+;*
+;*                                 (c) Copyright 2006-2010, All winners Co,Ld.
+;*                                             All Rights Reserved
+;*
+;* File    : config.sct
+;* By      : james
+;* Version : 1.0.0
+;* Date    : 2011-07-06
+;* Descript:
+;* Update  : date              author         version   notes
+;*           2011-07-06        james deng     1.0.0     build the file.
+;*********************************************************************************************************
+;*/
+
+LO_FIRST 0xe3300000 0x50000
+{
+    EXEC_MOD  0xe3300000                           ;// 内核代码和数据区,其中30是用于存放KRNL_HEAD代码
+    {
+        * (+RO)
+        * (+RW)
+        * (+ZI)
+    }
+    MAGIC  0xFFFF0000
+    {
+        * (MAGIC)
+    }
+}

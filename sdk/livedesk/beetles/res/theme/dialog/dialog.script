@@ -1,0 +1,24 @@
+[res_10001]
+name	  	=DIALOG_ICON_INFORMATION_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./dialog\icon_information.bmp
+commentCN 	=ICON_INFORMATION
+commentEN 	=ICON_INFORMATION
+
+[res_10002]
+name	  	=DIALOG_MSGBOX_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./dialog\msgbox.bmp
+commentCN 	=MSGBOX
+commentEN 	=MSGBOX
+
+[res_10003]
+name	  	=DIALOG_MSGBOX_BTN_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./dialog\msgbox_btn_f.bmp
+commentCN 	=MSGBOX_BTN_F
+commentEN 	=MSGBOX_BTN_F
+
+[res_10004]
+name	  	=DIALOG_MSGBOX_BTN_N_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./dialog\msgbox_btn_n.bmp
+commentCN 	=MSGBOX_BTN_N
+commentEN 	=MSGBOX_BTN_N
+

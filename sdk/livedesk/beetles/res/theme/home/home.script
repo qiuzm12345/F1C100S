@@ -1,0 +1,246 @@
+[res_1001]
+name	  	=HOME_BGSELL_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\BGSELL.bmp
+commentCN 	=BGSELL
+commentEN 	=BGSELL
+
+[res_1002]
+name	  	=HOME_BGSELT_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\BGSELT.bmp
+commentCN 	=BGSELT
+commentEN 	=BGSELT
+
+[res_1003]
+name	  	=HOME_BGSELU_L_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\BGSELU_L.bmp
+commentCN 	=BGSELU_L
+commentEN 	=BGSELU_L
+
+[res_1004]
+name	  	=HOME_BGSELU_R_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\BGSELU_R.bmp
+commentCN 	=BGSELU_R
+commentEN 	=BGSELU_R
+
+[res_1005]
+name	  	=HOME_EBOOK_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\EBOOK_FOCUS.bmp
+commentCN 	=EBOOK_FOCUS
+commentEN 	=EBOOK_FOCUS
+
+[res_1006]
+name	  	=HOME_EBOOK_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\EBOOK_LOSE.bmp
+commentCN 	=EBOOK_LOSE
+commentEN 	=EBOOK_LOSE
+
+[res_1007]
+name	  	=HOME_MAIN_EBOOK_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_EBOOK_FOCUS.bmp
+commentCN 	=MAIN_EBOOK_FOCUS
+commentEN 	=MAIN_EBOOK_FOCUS
+
+[res_1008]
+name	  	=HOME_MAIN_EBOOK_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_EBOOK_LOSE.bmp
+commentCN 	=MAIN_EBOOK_LOSE
+commentEN 	=MAIN_EBOOK_LOSE
+
+[res_1009]
+name	  	=HOME_MAIN_FFM_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_FFM_LOSE.bmp
+commentCN 	=MAIN_FFM_LOSE
+commentEN 	=MAIN_FFM_LOSE
+
+[res_1010]
+name	  	=HOME_MAIN_FM_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_FM_FOCUS.bmp
+commentCN 	=MAIN_FM_FOCUS
+commentEN 	=MAIN_FM_FOCUS
+
+[res_1011]
+name	  	=HOME_MAIN_MANGER_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_MANGER_FOCUS.bmp
+commentCN 	=MAIN_MANGER_FOCUS
+commentEN 	=MAIN_MANGER_FOCUS
+
+[res_1012]
+name	  	=HOME_MAIN_MANGER_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_MANGER_LOSE.bmp
+commentCN 	=MAIN_MANGER_LOSE
+commentEN 	=MAIN_MANGER_LOSE
+
+[res_1013]
+name	  	=HOME_MAIN_MOVIE_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_MOVIE_FOCUS.bmp
+commentCN 	=MAIN_MOVIE_FOCUS
+commentEN 	=MAIN_MOVIE_FOCUS
+
+[res_1014]
+name	  	=HOME_MAIN_MOVIE_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_MOVIE_LOSE.bmp
+commentCN 	=MAIN_MOVIE_LOSE
+commentEN 	=MAIN_MOVIE_LOSE
+
+[res_1015]
+name	  	=HOME_MAIN_MUSIC_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_MUSIC_FOCUS.bmp
+commentCN 	=MAIN_MUSIC_FOCUS
+commentEN 	=MAIN_MUSIC_FOCUS
+
+[res_1016]
+name	  	=HOME_MAIN_MUSIC_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_MUSIC_LOSE.bmp
+commentCN 	=MAIN_MUSIC_LOSE
+commentEN 	=MAIN_MUSIC_LOSE
+
+[res_1017]
+name	  	=HOME_MAIN_OTHERS_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_OTHERS_FOCUS.bmp
+commentCN 	=MAIN_OTHERS_FOCUS
+commentEN 	=MAIN_OTHERS_FOCUS
+
+[res_1018]
+name	  	=HOME_MAIN_OTHERS_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_OTHERS_LOSE.bmp
+commentCN 	=MAIN_OTHERS_LOSE
+commentEN 	=MAIN_OTHERS_LOSE
+
+[res_1019]
+name	  	=HOME_MAIN_PHOTO_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_PHOTO_FOCUS.bmp
+commentCN 	=MAIN_PHOTO_FOCUS
+commentEN 	=MAIN_PHOTO_FOCUS
+
+[res_1020]
+name	  	=HOME_MAIN_PHOTO_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_PHOTO_LOSE.bmp
+commentCN 	=MAIN_PHOTO_LOSE
+commentEN 	=MAIN_PHOTO_LOSE
+
+[res_1021]
+name	  	=HOME_MAIN_RECORD_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MAIN_RECORD_FOCUS.bmp
+commentCN 	=MAIN_RECORD_FOCUS
+commentEN 	=MAIN_RECORD_FOCUS
+
+[res_1022]
+name	  	=HOME_MAIN_RECORD_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\main_RECORD_lose.bmp
+commentCN 	=MAIN_RECORD_LOSE
+commentEN 	=MAIN_RECORD_LOSE
+
+[res_1023]
+name	  	=HOME_MUSIC_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MUSIC_FOCUS.bmp
+commentCN 	=MUSIC_FOCUS
+commentEN 	=MUSIC_FOCUS
+
+[res_1024]
+name	  	=HOME_MUSIC_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\MUSIC_LOSE.bmp
+commentCN 	=MUSIC_LOSE
+commentEN 	=MUSIC_LOSE
+
+[res_1025]
+name	  	=HOME_NULL_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\NULL_FOCUS.bmp
+commentCN 	=NULL_FOCUS
+commentEN 	=NULL_FOCUS
+
+[res_1026]
+name	  	=HOME_NULL_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\NULL_LOSE.bmp
+commentCN 	=NULL_LOSE
+commentEN 	=NULL_LOSE
+
+[res_1027]
+name	  	=HOME_OTHERS_CALENDER_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\OTHERS_CALENDER_FOCUS.bmp
+commentCN 	=OTHERS_CALENDER_FOCUS
+commentEN 	=OTHERS_CALENDER_FOCUS
+
+[res_1028]
+name	  	=HOME_OTHERS_CALENDER_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\OTHERS_CALENDER_LOSE.bmp
+commentCN 	=OTHERS_CALENDER_LOSE
+commentEN 	=OTHERS_CALENDER_LOSE
+
+[res_1029]
+name	  	=HOME_OTHERS_EXPLORER_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\OTHERS_EXPLORER_FOCUS.bmp
+commentCN 	=OTHERS_EXPLORER_FOCUS
+commentEN 	=OTHERS_EXPLORER_FOCUS
+
+[res_1030]
+name	  	=HOME_OTHERS_EXPLORER_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\OTHERS_EXPLORER_LOSE.bmp
+commentCN 	=OTHERS_EXPLORER_LOSE
+commentEN 	=OTHERS_EXPLORER_LOSE
+
+[res_1031]
+name	  	=HOME_PAL_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\pal.bmp
+commentCN 	=PAL
+commentEN 	=PAL
+
+[res_1032]
+name	  	=HOME_PHOTO_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\PHOTO_FOCUS.bmp
+commentCN 	=PHOTO_FOCUS
+commentEN 	=PHOTO_FOCUS
+
+[res_1033]
+name	  	=HOME_PHOTO_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\PHOTO_LOSE.bmp
+commentCN 	=PHOTO_LOSE
+commentEN 	=PHOTO_LOSE
+
+[res_1034]
+name	  	=HOME_RECORD_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\RECORD_FOCUS.bmp
+commentCN 	=RECORD_FOCUS
+commentEN 	=RECORD_FOCUS
+
+[res_1035]
+name	  	=HOME_RECORD_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\RECORD_lose.bmp
+commentCN 	=RECORD_LOSE
+commentEN 	=RECORD_LOSE
+
+[res_1036]
+name	  	=HOME_SET_COMMON_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\SET_COMMON_FOCUS.bmp
+commentCN 	=SET_COMMON_FOCUS
+commentEN 	=SET_COMMON_FOCUS
+
+[res_1037]
+name	  	=HOME_SET_COMMON_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\SET_COMMON_LOSE.bmp
+commentCN 	=SET_COMMON_LOSE
+commentEN 	=SET_COMMON_LOSE
+
+[res_1038]
+name	  	=HOME_SET_POWER_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\SET_POWER_FOCUS.bmp
+commentCN 	=SET_POWER_FOCUS
+commentEN 	=SET_POWER_FOCUS
+
+[res_1039]
+name	  	=HOME_SET_POWER_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\SET_POWER_LOSE.bmp
+commentCN 	=SET_POWER_LOSE
+commentEN 	=SET_POWER_LOSE
+
+[res_1040]
+name	  	=HOME_VIDEO_FOCUS_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\VIDEO_FOCUS.bmp
+commentCN 	=VIDEO_FOCUS
+commentEN 	=VIDEO_FOCUS
+
+[res_1041]
+name	  	=HOME_VIDEO_LOSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./home\VIDEO_LOSE.bmp
+commentCN 	=VIDEO_LOSE
+commentEN 	=VIDEO_LOSE
+

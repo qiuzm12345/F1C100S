@@ -1,0 +1,114 @@
+[res_1]
+name	  	=INIT_CHARGE_ENERGY_0_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\charge_energy_0.bmp
+commentCN 	=CHARGE_ENERGY_0
+commentEN 	=CHARGE_ENERGY_0
+
+[res_2]
+name	  	=INIT_CHARGE_ENERGY_1_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\charge_energy_1.bmp
+commentCN 	=CHARGE_ENERGY_1
+commentEN 	=CHARGE_ENERGY_1
+
+[res_3]
+name	  	=INIT_CHARGE_ENERGY_2_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\charge_energy_2.bmp
+commentCN 	=CHARGE_ENERGY_2
+commentEN 	=CHARGE_ENERGY_2
+
+[res_4]
+name	  	=INIT_CHARGE_ENERGY_3_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\charge_energy_3.bmp
+commentCN 	=CHARGE_ENERGY_3
+commentEN 	=CHARGE_ENERGY_3
+
+[res_5]
+name	  	=INIT_CHARGE_ENERGY_4_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\charge_energy_4.bmp
+commentCN 	=CHARGE_ENERGY_4
+commentEN 	=CHARGE_ENERGY_4
+
+[res_6]
+name	  	=INIT_CHARGE_ENERGY_5_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\charge_energy_5.bmp
+commentCN 	=CHARGE_ENERGY_5
+commentEN 	=CHARGE_ENERGY_5
+
+[res_7]
+name	  	=INIT_ENERGY_0_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\energy_0.bmp
+commentCN 	=ENERGY_0
+commentEN 	=ENERGY_0
+
+[res_8]
+name	  	=INIT_ENERGY_1_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\energy_1.bmp
+commentCN 	=ENERGY_1
+commentEN 	=ENERGY_1
+
+[res_9]
+name	  	=INIT_ENERGY_2_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\energy_2.bmp
+commentCN 	=ENERGY_2
+commentEN 	=ENERGY_2
+
+[res_10]
+name	  	=INIT_ENERGY_3_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\energy_3.bmp
+commentCN 	=ENERGY_3
+commentEN 	=ENERGY_3
+
+[res_11]
+name	  	=INIT_ENERGY_4_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\energy_4.bmp
+commentCN 	=ENERGY_4
+commentEN 	=ENERGY_4
+
+[res_12]
+name	  	=INIT_ENERGY_5_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\energy_5.bmp
+commentCN 	=ENERGY_5
+commentEN 	=ENERGY_5
+
+[res_13]
+name	  	=INIT_NO_VOL_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\no_vol.bmp
+commentCN 	=NO_VOL
+commentEN 	=NO_VOL
+
+[res_14]
+name	  	=INIT_POINT_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\point.bmp
+commentCN 	=POINT
+commentEN 	=POINT
+
+[res_15]
+name	  	=INIT_PROG_BG_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\PROG_BG.bmp
+commentCN 	=PROG_BG
+commentEN 	=PROG_BG
+
+[res_16]
+name	  	=INIT_PROG_CURSOR_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\PROG_CURSOR.bmp
+commentCN 	=PROG_CURSOR
+commentEN 	=PROG_CURSOR
+
+[res_17]
+name	  	=INIT_PROG_LEFT_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\PROG_LEFT.bmp
+commentCN 	=PROG_LEFT
+commentEN 	=PROG_LEFT
+
+[res_18]
+name	  	=INIT_PROG_MID_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\PROG_MID.bmp
+commentCN 	=PROG_MID
+commentEN 	=PROG_MID
+
+[res_19]
+name	  	=INIT_USB_CONNECT_VOL_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./init\usb_connect_vol.bmp
+commentCN 	=USB_CONNECT_VOL
+commentEN 	=USB_CONNECT_VOL
+

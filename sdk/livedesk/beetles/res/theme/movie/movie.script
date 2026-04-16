@@ -1,0 +1,402 @@
+[res_2001]
+name	  	=MOVIE_BRIGHT_BG_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\bright_bg.bmp
+commentCN 	=BRIGHT_BG
+commentEN 	=BRIGHT_BG
+
+[res_2002]
+name	  	=MOVIE_BRIGHT_PROG_BG_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\bright_prog_bg_uf.bmp
+commentCN 	=BRIGHT_PROG_BG_UF
+commentEN 	=BRIGHT_PROG_BG_UF
+
+[res_2003]
+name	  	=MOVIE_BRIGHT_PROG_CURSOR_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\bright_prog_cursor_uf.bmp
+commentCN 	=BRIGHT_PROG_CURSOR_UF
+commentEN 	=BRIGHT_PROG_CURSOR_UF
+
+[res_2004]
+name	  	=MOVIE_DLG_BG_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\dlg_bg.bmp
+commentCN 	=DLG_BG
+commentEN 	=DLG_BG
+
+[res_2005]
+name	  	=MOVIE_DLG_BTN_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\dlg_btn_f.bmp
+commentCN 	=DLG_BTN_F
+commentEN 	=DLG_BTN_F
+
+[res_2006]
+name	  	=MOVIE_DLG_BTN_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\dlg_btn_uf.bmp
+commentCN 	=DLG_BTN_UF
+commentEN 	=DLG_BTN_UF
+
+[res_2007]
+name	  	=MOVIE_LBRIGHT_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\lbright_f.bmp
+commentCN 	=LBRIGHT_F
+commentEN 	=LBRIGHT_F
+
+[res_2008]
+name	  	=MOVIE_LBRIGHT_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\lbright_uf.bmp
+commentCN 	=LBRIGHT_UF
+commentEN 	=LBRIGHT_UF
+
+[res_2009]
+name	  	=MOVIE_LVOLUME_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\lvolume_f.bmp
+commentCN 	=LVOLUME_F
+commentEN 	=LVOLUME_F
+
+[res_2010]
+name	  	=MOVIE_LVOLUME_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\lvolume_uf.bmp
+commentCN 	=LVOLUME_UF
+commentEN 	=LVOLUME_UF
+
+[res_2011]
+name	  	=MOVIE_PAL_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\pal.bmp
+commentCN 	=PAL
+commentEN 	=PAL
+
+[res_2012]
+name	  	=MOVIE_PAUSESTA_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\pausesta.bmp
+commentCN 	=PAUSESTA
+commentEN 	=PAUSESTA
+
+[res_2013]
+name	  	=MOVIE_PLAYSTA_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\playsta.bmp
+commentCN 	=PLAYSTA
+commentEN 	=PLAYSTA
+
+[res_2014]
+name	  	=MOVIE_PROG_BG_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\prog_bg_uf.bmp
+commentCN 	=PROG_BG_UF
+commentEN 	=PROG_BG_UF
+
+[res_2015]
+name	  	=MOVIE_PROG_CURSOR_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\prog_cursor_uf.bmp
+commentCN 	=PROG_CURSOR_UF
+commentEN 	=PROG_CURSOR_UF
+
+[res_2016]
+name	  	=MOVIE_RBRIGHT_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\rbright_f.bmp
+commentCN 	=RBRIGHT_F
+commentEN 	=RBRIGHT_F
+
+[res_2017]
+name	  	=MOVIE_RBRIGHT_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\rbright_uf.bmp
+commentCN 	=RBRIGHT_UF
+commentEN 	=RBRIGHT_UF
+
+[res_2018]
+name	  	=MOVIE_RVOLUME_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\rvolume_f.bmp
+commentCN 	=RVOLUME_F
+commentEN 	=RVOLUME_F
+
+[res_2019]
+name	  	=MOVIE_RVOLUME_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\rvolume_uf.bmp
+commentCN 	=RVOLUME_UF
+commentEN 	=RVOLUME_UF
+
+[res_2020]
+name	  	=MOVIE_SPSC_16R9_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_16r9.bmp
+commentCN 	=SPSC_16R9
+commentEN 	=SPSC_16R9
+
+[res_2021]
+name	  	=MOVIE_SPSC_4R3_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_4r3.bmp
+commentCN 	=SPSC_4R3
+commentEN 	=SPSC_4R3
+
+[res_2022]
+name	  	=MOVIE_SPSC_BG_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_bg.bmp
+commentCN 	=SPSC_BG
+commentEN 	=SPSC_BG
+
+[res_2023]
+name	  	=MOVIE_SPSC_BRIGHTSET_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_brightset_f.bmp
+commentCN 	=SPSC_BRIGHTSET_F
+commentEN 	=SPSC_BRIGHTSET_F
+
+[res_2024]
+name	  	=MOVIE_SPSC_BRIGHTSET_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_brightset_uf.bmp
+commentCN 	=SPSC_BRIGHTSET_UF
+commentEN 	=SPSC_BRIGHTSET_UF
+
+[res_2025]
+name	  	=MOVIE_SPSC_BRIGHT_STATIC_ICON_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_bright_static_icon.bmp
+commentCN 	=SPSC_BRIGHT_STATIC_ICON
+commentEN 	=SPSC_BRIGHT_STATIC_ICON
+
+[res_2026]
+name	  	=MOVIE_SPSC_CHANNEL_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_channel_f.bmp
+commentCN 	=SPSC_CHANNEL_F
+commentEN 	=SPSC_CHANNEL_F
+
+[res_2027]
+name	  	=MOVIE_SPSC_CHANNEL_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_channel_uf.bmp
+commentCN 	=SPSC_CHANNEL_UF
+commentEN 	=SPSC_CHANNEL_UF
+
+[res_2028]
+name	  	=MOVIE_SPSC_FF_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_ff_f.bmp
+commentCN 	=SPSC_FF_F
+commentEN 	=SPSC_FF_F
+
+[res_2029]
+name	  	=MOVIE_SPSC_FF_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_ff_uf.bmp
+commentCN 	=SPSC_FF_UF
+commentEN 	=SPSC_FF_UF
+
+[res_2030]
+name	  	=MOVIE_SPSC_NEXT_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_next_f.bmp
+commentCN 	=SPSC_NEXT_F
+commentEN 	=SPSC_NEXT_F
+
+[res_2031]
+name	  	=MOVIE_SPSC_NEXT_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_next_uf.bmp
+commentCN 	=SPSC_NEXT_UF
+commentEN 	=SPSC_NEXT_UF
+
+[res_2032]
+name	  	=MOVIE_SPSC_ONLY_ONCE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_only_once.bmp
+commentCN 	=SPSC_ONLY_ONCE
+commentEN 	=SPSC_ONLY_ONCE
+
+[res_2033]
+name	  	=MOVIE_SPSC_ORIGIN_SIZE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_origin_size.bmp
+commentCN 	=SPSC_ORIGIN_SIZE
+commentEN 	=SPSC_ORIGIN_SIZE
+
+[res_2034]
+name	  	=MOVIE_SPSC_PLAYMODE_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_playmode_f.bmp
+commentCN 	=SPSC_PLAYMODE_F
+commentEN 	=SPSC_PLAYMODE_F
+
+[res_2035]
+name	  	=MOVIE_SPSC_PLAYMODE_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_playmode_uf.bmp
+commentCN 	=SPSC_PLAYMODE_UF
+commentEN 	=SPSC_PLAYMODE_UF
+
+[res_2036]
+name	  	=MOVIE_SPSC_PLAYPAUSE_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_playpause_f.bmp
+commentCN 	=SPSC_PLAYPAUSE_F
+commentEN 	=SPSC_PLAYPAUSE_F
+
+[res_2037]
+name	  	=MOVIE_SPSC_PLAYPAUSE_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_playpause_uf.bmp
+commentCN 	=SPSC_PLAYPAUSE_UF
+commentEN 	=SPSC_PLAYPAUSE_UF
+
+[res_2038]
+name	  	=MOVIE_SPSC_PREV_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_prev_f.bmp
+commentCN 	=SPSC_PREV_F
+commentEN 	=SPSC_PREV_F
+
+[res_2039]
+name	  	=MOVIE_SPSC_PREV_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_prev_uf.bmp
+commentCN 	=SPSC_PREV_UF
+commentEN 	=SPSC_PREV_UF
+
+[res_2040]
+name	  	=MOVIE_SPSC_PROG_BG_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_prog_bg_uf.bmp
+commentCN 	=SPSC_PROG_BG_UF
+commentEN 	=SPSC_PROG_BG_UF
+
+[res_2041]
+name	  	=MOVIE_SPSC_PROG_CURSOR_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_prog_cursor_uf.bmp
+commentCN 	=SPSC_PROG_CURSOR_UF
+commentEN 	=SPSC_PROG_CURSOR_UF
+
+[res_2042]
+name	  	=MOVIE_SPSC_PROG_PLAYSTA_PAUSE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_prog_playsta_pause.bmp
+commentCN 	=SPSC_PROG_PLAYSTA_PAUSE
+commentEN 	=SPSC_PROG_PLAYSTA_PAUSE
+
+[res_2043]
+name	  	=MOVIE_SPSC_PROG_PLAYSTA_PLAY_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_prog_playsta_play.bmp
+commentCN 	=SPSC_PROG_PLAYSTA_PLAY
+commentEN 	=SPSC_PROG_PLAYSTA_PLAY
+
+[res_2044]
+name	  	=MOVIE_SPSC_RANDOM_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_random.bmp
+commentCN 	=SPSC_RANDOM
+commentEN 	=SPSC_RANDOM
+
+[res_2045]
+name	  	=MOVIE_SPSC_ROTATE_ALL_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_rotate_all.bmp
+commentCN 	=SPSC_ROTATE_ALL
+commentEN 	=SPSC_ROTATE_ALL
+
+[res_2046]
+name	  	=MOVIE_SPSC_ROTATE_ONE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_rotate_one.bmp
+commentCN 	=SPSC_ROTATE_ONE
+commentEN 	=SPSC_ROTATE_ONE
+
+[res_2047]
+name	  	=MOVIE_SPSC_RR_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_rr_f.bmp
+commentCN 	=SPSC_RR_F
+commentEN 	=SPSC_RR_F
+
+[res_2048]
+name	  	=MOVIE_SPSC_RR_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_rr_uf.bmp
+commentCN 	=SPSC_RR_UF
+commentEN 	=SPSC_RR_UF
+
+[res_2049]
+name	  	=MOVIE_SPSC_SCREENSET_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_screenset_f.bmp
+commentCN 	=SPSC_SCREENSET_F
+commentEN 	=SPSC_SCREENSET_F
+
+[res_2050]
+name	  	=MOVIE_SPSC_SCREENSET_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_screenset_uf.bmp
+commentCN 	=SPSC_SCREENSET_UF
+commentEN 	=SPSC_SCREENSET_UF
+
+[res_2051]
+name	  	=MOVIE_SPSC_SCREEN_RATIO_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_screen_ratio.bmp
+commentCN 	=SPSC_SCREEN_RATIO
+commentEN 	=SPSC_SCREEN_RATIO
+
+[res_2052]
+name	  	=MOVIE_SPSC_SEQUENCE_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_sequence.bmp
+commentCN 	=SPSC_SEQUENCE
+commentEN 	=SPSC_SEQUENCE
+
+[res_2053]
+name	  	=MOVIE_SPSC_TIMESET_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_timeset_f.bmp
+commentCN 	=SPSC_TIMESET_F
+commentEN 	=SPSC_TIMESET_F
+
+[res_2054]
+name	  	=MOVIE_SPSC_TIMESET_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_timeset_uf.bmp
+commentCN 	=SPSC_TIMESET_UF
+commentEN 	=SPSC_TIMESET_UF
+
+[res_2055]
+name	  	=MOVIE_SPSC_TRACK_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_track_f.bmp
+commentCN 	=SPSC_TRACK_F
+commentEN 	=SPSC_TRACK_F
+
+[res_2056]
+name	  	=MOVIE_SPSC_TRACK_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_track_uf.bmp
+commentCN 	=SPSC_TRACK_UF
+commentEN 	=SPSC_TRACK_UF
+
+[res_2057]
+name	  	=MOVIE_SPSC_TVOUT_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_tvout_f.bmp
+commentCN 	=SPSC_TVOUT_F
+commentEN 	=SPSC_TVOUT_F
+
+[res_2058]
+name	  	=MOVIE_SPSC_TVOUT_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_tvout_uf.bmp
+commentCN 	=SPSC_TVOUT_UF
+commentEN 	=SPSC_TVOUT_UF
+
+[res_2059]
+name	  	=MOVIE_SPSC_VIDEO_RATIO_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\spsc_video_ratio.bmp
+commentCN 	=SPSC_VIDEO_RATIO
+commentEN 	=SPSC_VIDEO_RATIO
+
+[res_2060]
+name	  	=MOVIE_SUB_SET_BG_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\sub_set_bg.bmp
+commentCN 	=SUB_SET_BG
+commentEN 	=SUB_SET_BG
+
+[res_2061]
+name	  	=MOVIE_SUB_SET_LBTN_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\sub_set_lbtn_f.bmp
+commentCN 	=SUB_SET_LBTN_F
+commentEN 	=SUB_SET_LBTN_F
+
+[res_2062]
+name	  	=MOVIE_SUB_SET_LBTN_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\sub_set_lbtn_uf.bmp
+commentCN 	=SUB_SET_LBTN_UF
+commentEN 	=SUB_SET_LBTN_UF
+
+[res_2063]
+name	  	=MOVIE_SUB_SET_RBTN_F_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\sub_set_rbtn_f.bmp
+commentCN 	=SUB_SET_RBTN_F
+commentEN 	=SUB_SET_RBTN_F
+
+[res_2064]
+name	  	=MOVIE_SUB_SET_RBTN_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\sub_set_rbtn_uf.bmp
+commentCN 	=SUB_SET_RBTN_UF
+commentEN 	=SUB_SET_RBTN_UF
+
+[res_2065]
+name	  	=MOVIE_VOLUME_BG_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\volume_bg.bmp
+commentCN 	=VOLUME_BG
+commentEN 	=VOLUME_BG
+
+[res_2066]
+name	  	=MOVIE_VOLUME_PROG_BG_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\volume_prog_bg_uf.bmp
+commentCN 	=VOLUME_PROG_BG_UF
+commentEN 	=VOLUME_PROG_BG_UF
+
+[res_2067]
+name	  	=MOVIE_VOLUME_PROG_CURSOR_UF_BMP
+file	  	=E:\work1\2026.4.15\sdk\livedesk\beetles\res\theme\./movie\volume_prog_cursor_uf.bmp
+commentCN 	=VOLUME_PROG_CURSOR_UF
+commentEN 	=VOLUME_PROG_CURSOR_UF
+

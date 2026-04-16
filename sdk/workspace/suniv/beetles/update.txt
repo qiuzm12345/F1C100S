@@ -1,0 +1,104 @@
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+系统找不到指定的文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+已复制         1 个文件。
+.\..\rootfs\mod\cedar\n_adec_aac.drv
+.\..\rootfs\mod\cedar\n_adec_alac.drv
+.\..\rootfs\mod\cedar\n_adec_amr.drv
+.\..\rootfs\mod\cedar\n_adec_ape.drv
+.\..\rootfs\mod\cedar\n_adec_atr.drv
+.\..\rootfs\mod\cedar\n_adec_cok.drv
+.\..\rootfs\mod\cedar\n_adec_com.plg
+.\..\rootfs\mod\cedar\n_adec_flc.drv
+.\..\rootfs\mod\cedar\n_adec_mid.drv
+.\..\rootfs\mod\cedar\n_adec_mp3.drv
+.\..\rootfs\mod\cedar\n_adec_ogg.drv
+.\..\rootfs\mod\cedar\n_adec_pcm.drv
+.\..\rootfs\mod\cedar\n_adec_spr.drv
+.\..\rootfs\mod\cedar\n_aenc.plg
+.\..\rootfs\mod\cedar\n_aenc_mp3.drv
+.\..\rootfs\mod\cedar\n_aenc_pcm.drv
+.\..\rootfs\mod\cedar\n_aply.plg
+.\..\rootfs\mod\cedar\n_ardr_sw.plg
+.\..\rootfs\mod\cedar\n_arec.plg
+.\..\rootfs\mod\cedar\n_avs.drv
+.\..\rootfs\mod\cedar\n_cedar.ini
+.\..\rootfs\mod\cedar\n_ldec_itx.plg
+.\..\rootfs\mod\cedar\n_ldec_lrc.plg
+.\..\rootfs\mod\cedar\n_ldec_smi.plg
+.\..\rootfs\mod\cedar\n_ldec_srt.plg
+.\..\rootfs\mod\cedar\n_ldec_ssa.plg
+.\..\rootfs\mod\cedar\n_ldec_sub.plg
+.\..\rootfs\mod\cedar\n_ldec_txt.plg
+.\..\rootfs\mod\cedar\n_muxer.plg
+.\..\rootfs\mod\cedar\n_psr_audio.plg
+.\..\rootfs\mod\cedar\n_psr_video.plg
+.\..\rootfs\mod\cedar\n_vdecoder.drv
+.\..\rootfs\mod\cedar\n_vdec_com.plg
+.\..\rootfs\mod\cedar\n_vply.plg
+复制了 34 个文件
+.\..\rootfs\mod\willow\pdec_bmp.plg
+.\..\rootfs\mod\willow\pdec_gif.plg
+.\..\rootfs\mod\willow\pdec_jpeg_pro.plg
+.\..\rootfs\mod\willow\pdec_jpg.plg
+.\..\rootfs\mod\willow\pdec_png.plg
+.\..\rootfs\mod\willow\pshow.plg
+.\..\rootfs\mod\willow\psr_bmp.plg
+.\..\rootfs\mod\willow\psr_gif.plg
+.\..\rootfs\mod\willow\psr_jpeg_pro.plg
+.\..\rootfs\mod\willow\psr_jpg.plg
+.\..\rootfs\mod\willow\psr_png.plg
+.\..\rootfs\mod\willow\willow.mod
+复制了 12 个文件
+.\..\rootfs\mod\lotus\lotus.mod
+.\..\rootfs\mod\lotus\n_vply.plg
+.\..\rootfs\mod\lotus\core\aenc_aac.drv
+.\..\rootfs\mod\lotus\core\aenc_adpcm.drv
+.\..\rootfs\mod\lotus\core\n_aenc_pcm.drv
+.\..\rootfs\mod\lotus\core\n_arec.plg
+.\..\rootfs\mod\lotus\core\n_muxer.plg
+.\..\rootfs\mod\lotus\core\venc_framework.plg
+.\..\rootfs\mod\lotus\core\venc_mjp.drv
+.\..\rootfs\mod\lotus\core\vrec.plg
+复制了 10 个文件

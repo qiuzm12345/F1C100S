@@ -1,0 +1,3 @@
+1.本文件夹下收录一些工具,SoftWares_Windows：windows环境下使用的工具，SoftWares_Linux：linux环境下使用的工具
+2.由于部分工具还未在melis3.0上测试，或者操作文档未更新，后续需要收集添加
+3.固件修改工具 --- ImageModify  ...

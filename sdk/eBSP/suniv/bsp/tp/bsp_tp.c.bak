@@ -1,0 +1,274 @@
+/*
+*********************************************************************************************************
+*                                                           eBase
+*                                           the Abstract of Hardware
+*
+*                                   (c) Copyright 2006-2010, holigun China
+*                                                   All Rights Reserved
+*
+* File        :  bsp_tp.h
+* Date        :  2010-12-20
+* Author      :  Victor
+* Version     :  v1.00
+* Description:  
+*                                   Operation for TP module,aw1619
+* History     :
+*      <author>          <time>             <version >          <desc>
+*       Victor         2010-12-20            1.0           create this file     
+*********************************************************************************************************
+*/
+
+
+#include "tp_private.h"
+#include "tp_i.h"
+#include "tp_debug.h"
+
+static __tp_info_t tp_info;
+
+#if TP_DEBUG_LEVEL
+static __tp_reg_t  *tp_reg;
+#endif
+
+/*
+**********************************************************************************************************************
+*                                               TP_Init
+*
+* Description:
+*
+* Arguments  :   none
+*
+* Returns    :     EBSP_TRUE = successed;   EBSP_FALSE = failed
+*
+* Notes      :     none
+*
+**********************************************************************************************************************
+*/
+__s32 BSP_TP_Init(__u32 freq, __u32 fifo_depth, __u32 sensitivity)
+{
+    __u32 ioremap = (__u32)OSAL_io_remap(TP_REG_BASE_ADDR, 1024);
+    
+    tp_info.base_addr = ioremap;
+    
+#if TP_DEBUG_LEVEL    
+    tp_reg = (__tp_reg_t *)ioremap; /*just for debug*/
+#endif
+    /* 打开模块 */
+    aw_tp_module_onoff(ioremap, 1);
+    /* 设置时钟源和分频系数 */
+    aw_tp_set_src_divider(ioremap);    
+    /* 设置tp的四种模式之一,默认为SINGLE */
+    aw_tp_set_work_mode(ioremap, TP_MODE_SINGLE);   
+    
+    /* 设置捕获时间,512us */
+    //aw_tp_set_tacq(ioremap, TP_TACQ_LEVLE06);
+    aw_tp_set_tacq(ioremap, TP_TACQ_LEVLE06);
+    /* 设置转换时间,1us */
+    aw_tp_set_tc(ioremap, TP_DR_1M);
+    /* 设置采样率 */
+    switch(freq)
+    {
+        case TP_SAMP_LEVEL0:   
+            aw_tp_set_sample_rate(ioremap, TP_SF_DIV06);//采样频率＝1k            
+            break;
+        case TP_SAMP_LEVEL1:    
+            aw_tp_set_sample_rate(ioremap, TP_SF_DIV07);//采样频率＝2k       
+            break;
+        case TP_SAMP_LEVEL2:   
+            aw_tp_set_sample_rate(ioremap, TP_SF_DIV08);//采样频率＝4k    
+            break;
+        case TP_SAMP_LEVEL3:  
+        case TP_SAMP_LEVEL4:
+        case TP_SAMP_LEVEL5:
+        case TP_SAMP_LEVEL6:
+        default:
+            aw_tp_set_sample_rate(ioremap, TP_SF_DIV09);//采样频率＝8k    
+            break;
+    }
+    
+    if(fifo_depth & 0x01)
+    {
+        fifo_depth --;//keep even,it can't be odd.
+    }
+    if(fifo_depth >= 32)// max is 32
+    {
+        fifo_depth = 32;
+    }
+    else if(fifo_depth == 0)
+    {
+        fifo_depth = 16;
+    }  
+    // set fifo trigger level 
+    aw_tp_set_fifo_depth(ioremap, fifo_depth);   
+    //set sensitivity
+    aw_tp_set_sensitivity(ioremap, sensitivity);
+    // set calibration
+    aw_tp_set_calibration(ioremap);
+    //set first bounce time
+    aw_tp_set_fstdlytime(ioremap, TP_FST_DLY_4MS);
+    //reset fifo
+    aw_tp_flush_fifo(ioremap);
+
+    return EBSP_TRUE;
+}
+
+/*
+**********************************************************************************************************************
+*                                               TP_Exit
+*
+* Description:
+*
+* Arguments  :   none
+*
+* Returns    :     EBSP_TRUE = successed;   EBSP_FALSE = failed
+*
+* Notes      :     none
+*
+**********************************************************************************************************************
+*/
+__s32 BSP_TP_Exit(void)
+{
+    __u32 base_addr = tp_info.base_addr;
+    aw_tp_clr_irq_pending(base_addr, TP_IRQ_PENDING_MASK);
+    aw_tp_disable_irq(base_addr, TP_IRQ_EN_MASK);
+    aw_tp_module_onoff(base_addr, 0);   /* diable TP module */
+   
+    return EBSP_TRUE;
+}
+
+/* 设置工作模式 */
+__s32 BSP_TP_SetWorkMode(__u32 work_mode)
+{
+    __s32 ret = EBSP_TRUE;
+    __u32 base_addr = tp_info.base_addr;
+
+    switch(work_mode)
+    {
+        case TP_SINGLE_POINT_MODE:
+            aw_tp_set_work_mode(base_addr, TP_MODE_SINGLE);
+            break;
+        case TP_DUAL_POINT_MODE:
+            aw_tp_set_work_mode(base_addr, TP_MODE_DUAL);
+            break;
+        case TP_PRESSURE_MODE:
+            aw_tp_set_work_mode(base_addr, TP_MODE_DELTAZ);
+            break;
+        case TP_DEBUG_MODE:
+            aw_tp_set_work_mode(base_addr, TP_MODE_Z1Z2);
+        default:
+            ret = EBSP_FALSE;
+            break;
+    }
+
+    return ret;
+}
+
+/*  */
+__s32 BSP_TP_SetPressThreshold(__u32 pressure, __u32 p_current)
+{
+    __u32 base_addr = tp_info.base_addr;   
+
+    aw_tp_set_pressure_threshold(base_addr, pressure);
+    aw_tp_set_pressure_current(base_addr, p_current);
+    return EBSP_TRUE;       
+}
+
+__s32 BSP_TP_SetSampleRate(__u32 level)
+{
+    __u32 base_addr = tp_info.base_addr;
+    
+    switch(level)
+    {
+        case TP_SAMP_LEVEL0:   
+            aw_tp_set_sample_rate(base_addr, TP_SF_DIV05);//采样频率＝1k            
+            break;
+        case TP_SAMP_LEVEL1:    
+            aw_tp_set_sample_rate(base_addr, TP_SF_DIV06);//采样频率＝2k       
+            break;
+        case TP_SAMP_LEVEL2:   
+            aw_tp_set_sample_rate(base_addr, TP_SF_DIV07);//采样频率＝4k    
+            break;
+        case TP_SAMP_LEVEL3:  
+            aw_tp_set_sample_rate(base_addr, TP_SF_DIV08);//采样频率＝8k   
+        case TP_SAMP_LEVEL4:
+        case TP_SAMP_LEVEL5:
+        case TP_SAMP_LEVEL6:
+        default:
+            aw_tp_set_sample_rate(base_addr, TP_SF_DIV09);//采样频率＝8k    
+            break;
+    }
+    
+    return EBSP_TRUE;
+}
+
+
+__s32 BSP_TP_GetData(__s16 *dataX, __s16 *dataY, __u32 data_count)
+{
+    __u32 i = 0;
+    __u32 base_addr = tp_info.base_addr;   
+    
+    if((dataX != NULL) && (dataY != NULL))
+    {
+        for( i = 0; i < data_count; i++)
+        {
+            dataX[i] = aw_tp_read_data(base_addr); /* 获取X数值 */
+            dataY[i] = aw_tp_read_data(base_addr); /* 获取Y数值 */
+        }
+    }
+    else if((dataX != NULL) && (dataY == NULL) )
+    {
+        for( i = 0; i < data_count; i++)
+        {
+            dataX[i] = aw_tp_read_data(base_addr); /* 获取数值 */
+        }
+    }
+    else if((dataY != NULL) && (dataX == NULL))
+    {
+        for( i = 0; i < data_count; i++)
+        {
+            dataY[i] = aw_tp_read_data(base_addr); /* 获取数值 */
+        }
+    }
+    else
+    {   
+        return EBSP_FALSE;
+    }
+    
+    return EBSP_TRUE;
+}
+
+
+void BSP_TP_ClearFifo(void)
+{
+    aw_tp_flush_fifo(tp_info.base_addr);//reset fifo
+}
+
+__s32 BSP_TP_EnableInt(__u32 int_no)
+{
+    aw_tp_enable_irq(tp_info.base_addr, int_no);/* enable irq ,3 types */
+
+    return EBSP_TRUE;
+}
+
+__s32 BSP_TP_DisableInt(__u32 int_no)
+{
+   aw_tp_disable_irq(tp_info.base_addr, int_no);  /* disable irq ,3 types */
+
+    return EBSP_TRUE;
+}
+
+/* 查询pending */
+__u32 BSP_TP_QueryIntPending(void)
+{
+    __u32 reg_val = aw_tp_qry_irq_pending(tp_info.base_addr);
+    
+    return reg_val;
+}
+
+/* 清除pending */
+__s32 BSP_TP_ClearIntPending(__u32 pending)
+{
+    aw_tp_clr_irq_pending(tp_info.base_addr, pending);/* write 1 to clear 0 */
+    return EBSP_TRUE;
+}
+
+

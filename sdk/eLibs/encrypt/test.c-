@@ -1,0 +1,427 @@
+﻿
+#include <stdio.h>
+#include <string.h>
+
+#include <Winsock2.h>
+#pragma comment(lib, "ws2_32.lib")
+
+//根据秒数计算日期
+void getDate(int second, int* year, int* month, int* day);
+//计算时间
+void getTime(int seconds, int* hour, int* minute, int* second);
+/**
+      now = 服务器时间
+     @注意：  时间要和服务器同步
+*/
+void calibration_time(long now);
+/**
+    针对本项目，可以调用该函数，简化调用过程。
+     @注意：  使用完后需要free，否则内存泄露
+*/
+char* quickEncry();
+
+static int Http_HexToInt(const char* str, int len)
+{
+	int nResult = 0;
+	while( (*str!='\0') && (len--) )
+	{
+		if( *str >= '0' && *str <= '9' )
+		{
+			nResult = nResult*16 + *str-'0';
+		}
+		else if( *str >= 'a' && *str <= 'f' )
+		{
+			nResult = nResult*16 + *str-'a'+10;
+		}
+		else if( *str >= 'A'  && *str <= 'F' )
+		{
+			nResult = nResult*16 + *str-'A'+10;
+		}
+		else
+		{
+			return nResult;
+		}
+		str++;
+	}
+	return nResult;
+}
+
+static int Http_StrToInt(const char* str, int len)
+{
+	int nResult = 0;
+	while( (*str!='\0') && (len--) )
+	{
+		if( *str >= '0' && *str <= '9' )
+		{
+			nResult = nResult*10 + *str-'0';
+		}
+		else
+		{
+			break;
+		}
+		str++;
+	}
+	return nResult;
+}
+
+static void Http_GetHost(char * src, char * web, char * file, int * port)
+{
+	char * pA;
+	char * pB;
+
+	memset(web, 0, sizeof(web));
+	memset(file, 0, sizeof(file));
+	*port = 0;
+
+	if(!(*src))  
+		return;
+
+	pA = src;
+	if(!strncmp(pA, "http://", strlen("http://")))  
+		pA = src+strlen("http://");
+	else if(!strncmp(pA, "https://", strlen("https://")))  
+		pA = src+strlen("https://");
+
+	pB = strchr(pA, '/');
+
+	if(pB)  
+	{
+		memcpy(web, pA, strlen(pA) - strlen(pB));
+		if(pB+1)  
+		{
+			memcpy(file, pB + 1, strlen(pB) - 1);
+			file[strlen(pB) - 1] = 0;
+		}
+	}
+	else  
+		memcpy(web, pA, strlen(pA));
+
+	if(pB)  
+		web[strlen(pA) - strlen(pB)] = 0;
+	else  
+		web[strlen(pA)] = 0;
+
+	pA = strchr(web, ':');
+	if(pA)  
+		*port = atoi(pA + 1);
+	else 
+		*port = 80;
+}
+
+static int download_html_audio(char* url, char* save_path)
+{
+	SOCKET sockClient;
+	SOCKADDR_IN addrSrv;
+	HOSTENT *host;
+	int WSA_return;
+	WSADATA WSAData;
+		
+	int portnumber;
+	char host_addr[256];
+	char host_file[1024];
+
+	char request[1024];
+	
+	int send_byte, totalsend, nbytes;
+	
+	int content_size = 0;
+	int i = 0, b=0;
+	char buffer[1024];
+
+	Http_GetHost(url, host_addr, host_file, &portnumber);/*分析网址、端口、文件名等*/
+	printf("webhost:%s\n", host_addr);
+	printf("hostfile:%s\n", host_file);
+	printf("portnumber:%d\n\n", portnumber);
+
+	WSA_return=WSAStartup(0x0101,&WSAData);
+
+	if((host=gethostbyname(host_addr))==NULL)/*取得主机IP地址*/
+	{
+		printf("Gethostname error!\n");
+		WSACleanup();
+		return 0;
+	}
+	//Range头域  
+	//	Range头域可以请求实体的一个或者多个子范围。例如，  
+	//	表示头500个字节：bytes=0-499  
+	//	表示第二个500字节：bytes=500-999  
+	//	表示最后500个字节：bytes=-500  
+	//	表示500字节以后的范围：bytes=500-  
+	//	第一个和最后一个字节：bytes=0-0,-1  
+	//	同时指定几个范围：bytes=500-600,601-999 
+	sprintf(request, "GET /%s HTTP/1.1\r\n"
+                     "Accept: */*\r\n"
+					 "Accept-Language: zh-cn\r\n"
+					 "User-Agent: Mozilla/4.0 (compatible; MSIE 5.01; Windows NT 5.0)\r\n"
+					 "Host: %s:%d\r\n"
+					 "Range: bytes=500-\r\n"//"Range: bytes=0 - 499\r\n"
+					 "Connection: Close\r\n\r\n",//Connection:Keep-Alive
+					 host_file, host_addr, portnumber);
+	printf("%s", request);/*准备request，将要发送给主机*/
+
+
+	sockClient=socket(AF_INET,SOCK_STREAM,0);// AF_INET ..tcp连接
+	//初始化连接与端口号
+	addrSrv.sin_addr.S_un.S_un_b.s_b1=host->h_addr_list[0][0]&0x00ff;//本机地址，服务器在本机开启
+	addrSrv.sin_addr.S_un.S_un_b.s_b2=host->h_addr_list[0][1]&0x00ff;//本机地址，服务器在本机开启
+	addrSrv.sin_addr.S_un.S_un_b.s_b3=host->h_addr_list[0][2]&0x00ff;//本机地址，服务器在本机开启
+	addrSrv.sin_addr.S_un.S_un_b.s_b4=host->h_addr_list[0][3]&0x00ff;//本机地址，服务器在本机开启
+	addrSrv.sin_family=AF_INET;
+	addrSrv.sin_port=htons(portnumber);// 设置端口号
+	connect(sockClient,(SOCKADDR*)&addrSrv,sizeof(SOCKADDR));//连接服务器
+
+	/*发送http请求request*/
+	send_byte = 0;
+	totalsend = 0;
+	nbytes=strlen(request);
+	while(totalsend < nbytes) 
+	{
+		send_byte = send(sockClient, request + totalsend, nbytes - totalsend, 0);
+		if(send_byte==-1)  
+		{
+			printf("send error!%s\n", strerror(errno));exit(0);
+		}
+		totalsend+=send_byte;
+		printf("%d bytes send OK!\n\n", totalsend);
+	}
+
+	 /* 连接成功了，接收http响应，response */
+	i = 0;
+	b = 0;
+	while(i < 4 && recv(sockClient,&buffer[b],1, 0)==1 )
+	{
+		if(buffer[b] == '\r' || buffer[b] == '\n')  
+			i++;
+		else 
+			i = 0;
+		printf("%c", buffer[b]);/*把http头信息打印在屏幕上*/
+		b++;
+	}
+	if( strstr(buffer, "Content-Type: audio/mp4") != NULL )
+	{
+		FILE* fp = fopen(save_path, "wb");
+		char* temp_s = strstr(buffer, "Content-Length: ");
+
+		content_size = Http_StrToInt(temp_s+strlen("Content-Length: "), 16);
+				
+		i = 0;
+		while(i < content_size ) 
+		{
+			nbytes = recv(sockClient,buffer, 1024, 0);
+			fwrite(buffer, nbytes, 1, fp);
+			if(nbytes==-1)  
+			{
+				printf("recv error!\n");
+			}
+			i += nbytes;
+		}
+
+		fclose(fp);
+	}
+	else
+	{
+		printf("no text and no chunked\n");
+	}
+	
+	/* 结束通讯 */
+	closesocket(sockClient);
+
+	WSACleanup();
+	return content_size;
+}
+
+static int Get_html_text(char* url, char* content)
+{
+	SOCKET sockClient;
+	SOCKADDR_IN addrSrv;
+	HOSTENT *host;
+	int WSA_return;
+	WSADATA WSAData;
+		
+	int portnumber;
+	char host_addr[256];
+	char host_file[1024];
+
+	char request[1024];
+	
+	int send_byte, totalsend, nbytes;
+	
+	int chunk_size = 0;
+	int content_size = 0;
+	int i = 0, b=0;
+	char buffer[1024];
+
+	Http_GetHost(url, host_addr, host_file, &portnumber);/*分析网址、端口、文件名等*/
+	printf("webhost:%s\n", host_addr);
+	printf("hostfile:%s\n", host_file);
+	printf("portnumber:%d\n\n", portnumber);
+
+	WSA_return=WSAStartup(0x0101,&WSAData);
+
+	if((host=gethostbyname(host_addr))==NULL)/*取得主机IP地址*/
+	{
+		printf("Gethostname error!\n");
+		WSACleanup();
+		return 0;
+	}
+  
+	sprintf(request, "GET /%s HTTP/1.1\r\n"
+                     "Accept: */*\r\n"
+					 "Accept-Language: zh-cn\r\n"
+					 "User-Agent: Mozilla/4.0 (compatible; MSIE 5.01; Windows NT 5.0)\r\n"
+					 "Host: %s:%d\r\n"
+					 "Connection: Close\r\n\r\n",
+					 host_file, host_addr, portnumber);
+	printf("%s", request);/*准备request，将要发送给主机*/
+
+
+	sockClient=socket(AF_INET,SOCK_STREAM,0);// AF_INET ..tcp连接
+	//初始化连接与端口号
+	addrSrv.sin_addr.S_un.S_un_b.s_b1=host->h_addr_list[0][0]&0x00ff;//本机地址，服务器在本机开启
+	addrSrv.sin_addr.S_un.S_un_b.s_b2=host->h_addr_list[0][1]&0x00ff;//本机地址，服务器在本机开启
+	addrSrv.sin_addr.S_un.S_un_b.s_b3=host->h_addr_list[0][2]&0x00ff;//本机地址，服务器在本机开启
+	addrSrv.sin_addr.S_un.S_un_b.s_b4=host->h_addr_list[0][3]&0x00ff;//本机地址，服务器在本机开启
+	addrSrv.sin_family=AF_INET;
+	addrSrv.sin_port=htons(portnumber);// 设置端口号
+	connect(sockClient,(SOCKADDR*)&addrSrv,sizeof(SOCKADDR));//连接服务器
+
+	/*发送http请求request*/
+	send_byte = 0;
+	totalsend = 0;
+	nbytes=strlen(request);
+	while(totalsend < nbytes) 
+	{
+		send_byte = send(sockClient, request + totalsend, nbytes - totalsend, 0);
+		if(send_byte==-1)  
+		{
+			printf("send error!%s\n", strerror(errno));exit(0);
+		}
+		totalsend+=send_byte;
+		printf("%d bytes send OK!\n\n", totalsend);
+	}
+
+	 /* 连接成功了，接收http响应，response */
+	i = 0;
+	b = 0;
+	while(i < 4 && recv(sockClient,&buffer[b],1, 0)==1 )
+	{
+		if(buffer[b] == '\r' || buffer[b] == '\n')  
+			i++;
+		else 
+			i = 0;
+		printf("%c", buffer[b]);/*把http头信息打印在屏幕上*/
+		b++;
+	}
+	if( strstr(buffer, "Content-Type: text/html") != NULL )
+	{
+		if( strstr(buffer, "Transfer-Encoding: chunked") != NULL )
+		{			
+		NEXT_CHUNK:
+			b = 0;
+			i = 0;
+			while( i < 2 && recv(sockClient,&buffer[b],1, 0)==1 )
+			{
+				if(buffer[b] == '\r' || buffer[b] == '\n')  
+					i++;
+				else 
+					i = 0;
+				b++;
+			}
+			chunk_size = Http_HexToInt(buffer, b-2);
+			if( chunk_size != 0 )
+			{
+				nbytes = recv(sockClient, &content[content_size], chunk_size, 0);
+				if( nbytes != chunk_size )
+					printf("recv content size (%d != %d)\n", nbytes ,chunk_size);
+				
+				
+				content_size += chunk_size;
+				goto NEXT_CHUNK;
+			}
+		}
+		else
+		{
+			while( recv(sockClient,&content[content_size++],1, 0)==1 )
+			{				
+				printf("%c", buffer[0]);
+			}
+		}
+	}
+	else
+	{
+		printf("no text and no chunked\n");
+	}
+	
+	/* 结束通讯 */
+	closesocket(sockClient);
+
+	WSACleanup();
+	return content_size;
+}
+
+
+int main() {
+    int i=0;
+    char url[512] = {0}; 
+	long curtm;
+	char* sign;
+
+	int year, month, day;
+	int hour, minute, second;
+
+	char content[1024] = {0};
+	int content_len;
+	
+	//Get_html_text("http://www.nybgjd.com/erge/api/play/7686241", content);
+	//download_html_audio("http://cdnbbvfw.shoujiduoduo.com//ringres/user/a48/771/6683771.aac", "D:\\temp1.acc");
+
+	//content_len = Get_html_text("http://www.bjtime.cn", content);
+	content_len = Get_html_text("http://www.nybgjd.com/erge/api/gettime", content);
+
+#if 0
+	{
+		int year, month, day;
+		int hour, minute, second;
+		long ct;
+
+		ct = Http_StrToInt(content, content_len);
+		ct += (8*3600);
+		
+		getDate(ct, &year, &month, &day);
+		getTime(ct, &hour, &minute, &second);
+		printf("%d-%d-%d %d:%d:%d\n", year, month, day, hour, minute, second);
+	}
+#endif
+
+	//1432622159
+	calibration_time(Http_StrToInt(content, content_len));
+
+	sign = (char*)quickEncry();
+
+	//获取资源分类, 
+    //id: 为父类的id，意思是获取该类下的子分类。
+    //body: 如果body后的大括号内部为空(即 body={}), 则获取全部顶层分类。
+    //http://www.nybgjd.com/erge/api/getCata?header={"sign":"xxx","client":1}&body={"id":xx}
+
+	//获取资源列表
+	//id:   类别id，当id对应的hasseq必须为0才有效。 意思是：获取当前分类下的‘某页’资源列表
+    //pageindex： 页码，从1开始。 每页15个条目。
+    //http://www.nybgjd.com/erge/api/getresList?header={"sign":"xxxx","client":1}&body={"id":xxx,"pageindex":xxx}
+		
+	//获取资源的播放列表。
+	//为什么不是获取播放地址，而是获取播放列表？因为有很多资源以类似于动画片的形式存在，有很多集，获取单集也是获取播放列表的一种特殊形式而已。
+	//http://www.nybgjd.com/erge/api/getPlayList?header={"sign":"xxx","client":1}&body={"id":xxx,"pageindex":xxxx} 
+	
+	sprintf(url, "http://www.nybgjd.com/erge/api/getCata?header={\"sign\":\"%s\",\"client\":1}&body={}", sign);
+	sprintf(url, "http://www.nybgjd.com/erge/api/getCata?header={\"sign\":\"%s\",\"client\":1}&body={\"id\":5}", sign);
+	sprintf(url, "http://www.nybgjd.com/erge/api/getresList?header={\"sign\":\"%s\",\"client\":1}&body={\"id\":1,\"pageindex\":1}", sign);
+	sprintf(url, "http://www.nybgjd.com/erge/api/getPlayList?header={\"sign\":\"%s\",\"client\":1}&body={\"id\":7686241,\"pageindex\":1}", sign);
+
+	free(sign);
+	sign=NULL;
+		
+	content_len = Get_html_text(url, content);
+
+    return 0;
+}
+
